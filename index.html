@@ -1017,7 +1017,23 @@
       return merged;
     }
 
+    function loadEmbeddedStateIfPresent() {
+      try {
+        const el = document.getElementById('embedded-ranking-state');
+        if (el && el.textContent && el.textContent.trim()) {
+          const parsed = JSON.parse(el.textContent);
+          if (parsed && parsed.groups) return normalizeState(parsed);
+        }
+      } catch (e) {}
+      return null;
+    }
+
     function loadState() {
+      const embedded = loadEmbeddedStateIfPresent();
+      if (embedded) {
+        memoryFallbackState = embedded;
+        return embedded;
+      }
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -1067,6 +1083,52 @@
       if (typeof state.isEditorMode !== 'boolean') {
         state.isEditorMode = true;
       }
+    }
+
+    function canEditNow() {
+      ensureEditorConfig();
+      return Boolean(state.isEditorMode && state.editorConfig.unlocked);
+    }
+
+    function requireEditor(actionLabel = 'realizar esta acción') {
+      if (!canEditNow()) {
+        showFeedback(`Solo la editora con PIN puede ${actionLabel}. Pulsa «Entrar como editora» e introduce tu PIN.`, 'warning');
+        return false;
+      }
+      return true;
+    }
+
+    function exportHtmlSnapshot() {
+      if (!requireEditor('exportar una versión HTML con los datos incrustados')) return;
+      const cloneDoc = document.documentElement.cloneNode(true);
+      cloneDoc.querySelector('body').classList.add('viewer-mode');
+      const snapshotState = {
+        ...state,
+        isEditorMode: false,
+        editorConfig: {
+          pin: String((state.editorConfig && state.editorConfig.pin) || DEFAULT_EDITOR_PIN),
+          unlocked: false
+        }
+      };
+      const existingScript = cloneDoc.querySelector('#embedded-ranking-state');
+      if (existingScript) existingScript.remove();
+      const dataScript = cloneDoc.createElement('script');
+      dataScript.id = 'embedded-ranking-state';
+      dataScript.type = 'application/json';
+      dataScript.textContent = JSON.stringify(snapshotState);
+      cloneDoc.querySelector('body').appendChild(dataScript);
+
+      const htmlOut = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ranking-padel-publico-${new Date().toISOString().slice(0, 10)}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showFeedback('HTML en modo lectura con tus datos incrustados descargado.', 'success');
     }
 
     function applyEditorModeClass() {
@@ -1552,7 +1614,7 @@
                       <button
                         type="button"
                         onclick="openMatchModal('${group.id}', '${match.id}')"
-                        class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition cursor-pointer"
+                        class="editor-only px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition cursor-pointer"
                       >
                         Editar
                       </button>
@@ -1579,6 +1641,8 @@
     }
 
     function drawGroupMatches(groupId) {
+      if (!requireEditor('sortear partidos')) return;
+
       const group = state.groups[groupId];
       if (!group) return;
 
@@ -1595,6 +1659,8 @@
     }
 
     function addMatchToGroup(groupId) {
+      if (!requireEditor('añadir partidos')) return;
+
       const group = state.groups[groupId];
       if (!group || group.players.length < 2) return;
       const p = group.players;
@@ -1623,6 +1689,8 @@
     }
 
     function deleteMatchFromGroup(groupId, matchId) {
+      if (!requireEditor('eliminar partidos')) return;
+
       const group = state.groups[groupId];
       if (!group || group.matches.length <= 1) return;
       group.matches = group.matches
@@ -1637,6 +1705,8 @@
     // MODAL AÑADIR JUGADORA RÁPIDO
     // =========================================================================
     function quickAddPlayerToGroup(groupId) {
+      if (!requireEditor('añadir jugadoras')) return;
+
       const group = state.groups[groupId];
       if (!group) return;
       quickAddGroupId = groupId;
@@ -1773,6 +1843,8 @@
     }
 
     function openPlayersModal(groupId) {
+      if (!requireEditor('editar jugadoras o el grupo')) return;
+
       const group = state.groups[groupId];
       if (!group) return;
       editingPlayersGroupId = groupId;
@@ -1829,6 +1901,8 @@
     // MODAL PARTIDO
     // =========================================================================
     function openMatchModal(groupId, matchId) {
+      if (!requireEditor('editar resultados o parejas')) return;
+
       const group = state.groups[groupId];
       if (!group) return;
       const match = group.matches.find((m) => m.id === matchId);
@@ -3299,6 +3373,8 @@
     }
 
     async function handleRulesFileUpload(event) {
+      if (!requireEditor('subir o sustituir normas')) return;
+
       event.preventDefault();
       const input = document.getElementById('rulesFileInput');
       const file = input && input.files && input.files[0];
@@ -3434,6 +3510,8 @@
     }
 
     function deleteRuleFile(ruleId) {
+      if (!requireEditor('eliminar las normas')) return;
+
       state.rulesFiles = (state.rulesFiles || []).filter((r) => r.id !== ruleId);
       saveState();
       render();
@@ -3444,6 +3522,8 @@
     // REINICIAR FASE Y EXPORTAR / IMPORTAR JSON
     // =========================================================================
     function resetSeasonScores() {
+      if (!requireEditor('reiniciar una nueva fase')) return;
+
       ['oro', 'plata', 'bronce'].forEach((gid) => {
         const g = state.groups[gid];
         if (!g) return;
@@ -3475,6 +3555,8 @@
     }
 
     function importData(event) {
+      if (!requireEditor('importar datos')) return;
+
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
