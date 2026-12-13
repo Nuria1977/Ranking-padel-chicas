@@ -1,0 +1,3588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏓 Ranking Pádel Femenino — Temporada 2026-2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+    }
+    .sticky-col-2 {
+      position: sticky;
+      left: 44px;
+      z-index: 15;
+    }
+    th.sticky-col-1, th.sticky-col-2 {
+      z-index: 25;
+    }
+    @keyframes popDraw {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popDraw 0.35s ease-out;
+    }
+    @keyframes glitterShift {
+      0% { background-position: 0% 50%, 10% 20%, 80% 30%, 40% 90%; }
+      50% { background-position: 100% 50%, 90% 80%, 20% 70%, 70% 10%; }
+      100% { background-position: 0% 50%, 10% 20%, 80% 30%, 40% 90%; }
+    }
+    .glitter-tab {
+      background-color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 25%, rgba(255, 255, 255, 0.98) 0px, rgba(255, 255, 255, 0.98) 1.7px, transparent 2.1px),
+        radial-gradient(circle at 38% 72%, rgba(241, 245, 249, 0.98) 0px, rgba(241, 245, 249, 0.98) 1.9px, transparent 2.3px),
+        radial-gradient(circle at 68% 28%, rgba(255, 255, 255, 0.95) 0px, rgba(255, 255, 255, 0.95) 1.6px, transparent 2px),
+        radial-gradient(circle at 88% 78%, rgba(203, 213, 225, 0.98) 0px, rgba(203, 213, 225, 0.98) 1.9px, transparent 2.3px),
+        linear-gradient(125deg, #f8fafc 0%, #cbd5e1 38%, #e2e8f0 70%, #94a3b8 100%);
+      background-size: 26px 26px, 34px 34px, 30px 30px, 38px 38px, 220% 220%;
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 2px 8px rgba(148, 163, 184, 0.45);
+      animation: glitterShift 4.5s ease-in-out infinite;
+    }
+    .glitter-tab-active {
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 1), 0 0 0 2px #f8fafc, 0 4px 12px rgba(148, 163, 184, 0.65);
+    }
+    .fotos-film-tab {
+      position: relative;
+      background-color: #050505 !important;
+      color: #ffffff !important;
+      border-color: #ffffff !important;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          #ffffff 0px,
+          #ffffff 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          #ffffff 0px,
+          #ffffff 2px,
+          transparent 2px,
+          transparent 8px
+        );
+      background-size: 100% 3px, 100% 3px;
+      background-position: top 2px left 0, bottom 2px left 0;
+      background-repeat: no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+    .fotos-film-tab-active {
+      box-shadow: 0 0 0 2px #ffffff, 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+    }
+    .photo-negative-shell {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      border: 1px solid #cbd5e1;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .photo-negative-img {
+      filter: invert(1) hue-rotate(180deg) contrast(1.12);
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+    .photo-negative-img:hover {
+      filter: invert(1) hue-rotate(180deg) contrast(1.22);
+    }
+    body.viewer-mode .editor-only {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra superior deslizable horizontalmente -->
+  <header class="bg-blue-950 text-white shadow-lg sticky top-0 z-40 border-b border-blue-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-2 text-center">
+      <div class="inline-flex items-center justify-center gap-2.5">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-white flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Palas de pádel cruzadas y pelota">
+            <circle cx="60" cy="21" r="9.5" fill="currentColor" />
+            <path d="M53.5 16.5C57.5 18.8 59.5 22.8 58.2 28.5" stroke="#172554" stroke-width="2" stroke-linecap="round" fill="none" />
+            <path d="M65.5 26.5C62.2 24.5 60.5 21 62 15.5" stroke="#172554" stroke-width="2" stroke-linecap="round" fill="none" />
+
+            <g transform="translate(52 68) rotate(-38)">
+              <ellipse cx="0" cy="-23" rx="22" ry="27" fill="currentColor" />
+              <path d="M-17 -23C-17 -41 -10 -46 0 -46C10 -46 17 -41 17 -23C17 -5 10 0 0 0C-10 0 -17 -5 -17 -23Z" stroke="#172554" stroke-width="2.2" fill="none" />
+              <circle cx="-7" cy="-34" r="1.4" fill="#172554" />
+              <circle cx="0" cy="-35" r="1.4" fill="#172554" />
+              <circle cx="7" cy="-34" r="1.4" fill="#172554" />
+              <circle cx="-9" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="-3" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="3" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="9" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="-9" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="-3" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="3" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="9" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="-7" cy="-13" r="1.4" fill="#172554" />
+              <circle cx="0" cy="-13" r="1.4" fill="#172554" />
+              <circle cx="7" cy="-13" r="1.4" fill="#172554" />
+              <path d="M-6 2L6 2L4.5 10L-4.5 10Z" fill="currentColor" />
+              <rect x="-4.5" y="10" width="9" height="24" rx="2" fill="currentColor" />
+              <line x1="-4.5" y1="16" x2="4.5" y2="16" stroke="#172554" stroke-width="1.4" />
+              <line x1="-4.5" y1="22" x2="4.5" y2="22" stroke="#172554" stroke-width="1.4" />
+              <line x1="-4.5" y1="28" x2="4.5" y2="28" stroke="#172554" stroke-width="1.4" />
+            </g>
+
+            <g transform="translate(68 68) rotate(38)">
+              <ellipse cx="0" cy="-23" rx="22" ry="27" fill="currentColor" />
+              <path d="M-17 -23C-17 -41 -10 -46 0 -46C10 -46 17 -41 17 -23C17 -5 10 0 0 0C-10 0 -17 -5 -17 -23Z" stroke="#172554" stroke-width="2.2" fill="none" />
+              <circle cx="-7" cy="-34" r="1.4" fill="#172554" />
+              <circle cx="0" cy="-35" r="1.4" fill="#172554" />
+              <circle cx="7" cy="-34" r="1.4" fill="#172554" />
+              <circle cx="-9" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="-3" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="3" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="9" cy="-27" r="1.4" fill="#172554" />
+              <circle cx="-9" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="-3" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="3" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="9" cy="-20" r="1.4" fill="#172554" />
+              <circle cx="-7" cy="-13" r="1.4" fill="#172554" />
+              <circle cx="0" cy="-13" r="1.4" fill="#172554" />
+              <circle cx="7" cy="-13" r="1.4" fill="#172554" />
+              <path d="M-6 2L6 2L4.5 10L-4.5 10Z" fill="currentColor" />
+              <rect x="-4.5" y="10" width="9" height="24" rx="2" fill="currentColor" />
+              <line x1="-4.5" y1="16" x2="4.5" y2="16" stroke="#172554" stroke-width="1.4" />
+              <line x1="-4.5" y1="22" x2="4.5" y2="22" stroke="#172554" stroke-width="1.4" />
+              <line x1="-4.5" y1="28" x2="4.5" y2="28" stroke="#172554" stroke-width="1.4" />
+            </g>
+          </svg>
+        </div>
+        <span class="text-lg sm:text-2xl font-extrabold tracking-wide text-white">
+          Ranking Pádel Femenino
+        </span>
+      </div>
+      <div class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-emerald-200/90 mt-1">
+        Temporada 2026-2027
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-1.5 pb-4 flex items-center gap-2.5">
+      <div class="hidden sm:flex items-center gap-2 shrink-0 pr-2 border-r border-slate-700/80">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-base">
+          🎾
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-sm tracking-tight block">Ranking Pádel</span>
+          <span class="text-[10px] text-emerald-300 font-medium">Oro +3 · Plata +2 · Bronce +1</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="navScrollLeftBtn"
+        onclick="scrollTopNav(-260)"
+        aria-label="Desplazar pestañas a la izquierda"
+        class="hidden md:inline-flex shrink-0 w-8 h-8 rounded-lg bg-blue-900/90 hover:bg-blue-800 text-white border border-blue-700/80 items-center justify-center text-sm font-extrabold transition cursor-pointer"
+        title="Desplazar a la izquierda"
+      >
+        ‹
+      </button>
+
+      <div id="topNavScroll" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 py-0.5 scroll-smooth select-none cursor-grab">
+        <button
+          type="button"
+          data-tab="oro"
+          onclick="switchTab('oro')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🥇</span>
+          <span>Grupo Oro</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="plata"
+          onclick="switchTab('plata')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🥈</span>
+          <span>Grupo Plata</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="bronce"
+          onclick="switchTab('bronce')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🥉</span>
+          <span>Grupo Bronce</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="general"
+          onclick="switchTab('general')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🏆</span>
+          <span>Clasificación General</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="disponibilidad"
+          onclick="switchTab('disponibilidad')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🗓️</span>
+          <span>Disponibilidad</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="estadisticas"
+          onclick="switchTab('estadisticas')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>📊</span>
+          <span>Estadísticas</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="eventos"
+          onclick="switchTab('eventos')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🎉</span>
+          <span>Eventos</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="fotos"
+          onclick="switchTab('fotos')"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>📷</span>
+          <span>Galería</span>
+        </button>
+
+        <span class="h-4 w-px bg-slate-700 mx-0.5 shrink-0"></span>
+
+        <button
+          type="button"
+          class="editor-only shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 text-xs font-semibold transition cursor-pointer"
+          onclick="resetSeasonScores()"
+          title="Reiniciar partidos y puntuaciones"
+        >
+          🔄 Nueva Fase
+        </button>
+
+        <button
+          type="button"
+          onclick="exportData()"
+          class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
+          title="Exportar copia de seguridad JSON"
+        >
+          ⬇️ Exportar
+        </button>
+
+        <label
+          class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer"
+          title="Importar copia de seguridad JSON"
+        >
+          ⬆️ Importar
+          <input type="file" accept=".json,application/json" onchange="importData(event)" class="hidden" />
+        </label>
+      </div>
+
+      <button
+        type="button"
+        id="navScrollRightBtn"
+        onclick="scrollTopNav(260)"
+        aria-label="Desplazar pestañas a la derecha"
+        class="hidden md:inline-flex shrink-0 w-8 h-8 rounded-lg bg-blue-900/90 hover:bg-blue-800 text-white border border-blue-700/80 items-center justify-center text-sm font-extrabold transition cursor-pointer"
+        title="Desplazar a la derecha"
+      >
+        ›
+      </button>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-3 pt-0.5 flex items-center justify-start">
+      <button
+        type="button"
+        data-tab="normas"
+        onclick="switchTab('normas')"
+        class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 cursor-pointer"
+      >
+        <span>⚖️</span>
+        <span>Normas del Ranking</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de modo editora / lectura -->
+  <div id="editorStatusBar" class="bg-slate-900 text-slate-200 border-b border-slate-800 py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="editorRoleBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400/20 text-emerald-200 border border-emerald-400/40">✍️ Modo Editora (Tú)</span>
+        <span class="text-slate-400 hidden sm:inline">Comparte el archivo o tu enlace/JSON actualizado para que las demás jugadoras vean tus cambios en modo lectura.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="editorChangePinBtn" onclick="lockEditorWithPin()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 text-[11px] font-bold transition cursor-pointer">
+          🛡️ Configurar PIN y bloquear edición
+        </button>
+        <button type="button" id="editorModeToggleBtn" onclick="toggleEditorMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition cursor-pointer">
+          🔒 Pasar a vista lectura
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner discreto de estado de guardado -->
+  <div id="storageNotice" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 text-xs py-1.5 px-4 text-center">
+    Modo memoria activa: los cambios se conservan durante esta sesión y puedes usar <strong>Exportar / Importar</strong> para guardar un archivo de respaldo.
+  </div>
+
+  <!-- Mensajes no bloqueantes -->
+  <div id="feedbackBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div id="feedbackBannerInner" class="px-4 py-3 rounded-xl border text-xs font-bold flex items-center justify-between gap-3">
+      <span id="feedbackBannerText"></span>
+      <button type="button" onclick="hideFeedbackBanner()" class="text-current opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1">
+    <div id="appContent"></div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-slate-200 bg-white py-3.5 px-4 text-center text-xs text-slate-500">
+    Ranking de Pádel Femenino · Oro +3 pts · Plata +2 pts · Bronce +1 pt · Desempates: 1) Puntos, 2) Diferencia de Sets, 3) Diferencia de Juegos, 4) Juegos a Favor.
+  </footer>
+
+  <!-- Modal para editar nombres de jugadoras, añadir/eliminar jugadoras y título del grupo -->
+  <div id="playersModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 id="playersModalTitle" class="font-bold text-base">Editar Jugadoras</h3>
+          <p class="text-xs text-slate-300">Personaliza el nombre del grupo y añade o edita jugadoras cuando quieras</p>
+        </div>
+        <button type="button" onclick="closePlayersModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <form id="playersForm" onsubmit="savePlayersModal(event)" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del grupo</label>
+          <input
+            id="modalGroupNameInput"
+            type="text"
+            required
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label id="modalPlayersCountLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Jugadoras (12)</label>
+            <button
+              type="button"
+              onclick="addPlayerRowInModal()"
+              class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer"
+            >
+              + Añadir jugadora
+            </button>
+          </div>
+          <div id="modalPlayersInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closePlayersModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm cursor-pointer">
+            Guardar cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal rápido para añadir jugadora y marcar si es sustituta -->
+  <div id="quickAddPlayerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 id="quickAddPlayerTitle" class="font-bold text-base">Añadir jugadora</h3>
+          <p class="text-xs text-slate-300">Indica el nombre y si actúa como sustituta</p>
+        </div>
+        <button type="button" onclick="closeQuickAddPlayerModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <form onsubmit="submitQuickAddPlayer(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre de la jugadora</label>
+          <input
+            id="quickAddPlayerNameInput"
+            type="text"
+            required
+            placeholder="Ej. Ana"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200 cursor-pointer">
+          <input
+            id="quickAddPlayerSubCheckbox"
+            type="checkbox"
+            class="mt-0.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+          />
+          <span class="text-xs leading-snug">
+            <strong class="text-amber-950 block">Jugadora sustituta (no puntúa)</strong>
+            <span class="text-amber-800">No sumará puntos, sets ni juegos en las clasificaciones.</span>
+          </span>
+        </label>
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeQuickAddPlayerModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm cursor-pointer">
+            Añadir jugadora
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para editar o crear un partido -->
+  <div id="matchModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 id="matchModalTitle" class="font-bold text-base">Editar Partido</h3>
+          <p id="matchModalSubtitle" class="text-xs text-slate-300">Configura parejas, modalidad y resultado por sets</p>
+        </div>
+        <button type="button" onclick="closeMatchModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="matchForm" onsubmit="saveMatchModal(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Modalidad del partido</span>
+            <span class="text-[11px] text-slate-500">Cada jugadora ganadora suma los puntos del grupo</span>
+          </div>
+          <div class="inline-flex rounded-lg bg-white p-1 border border-slate-200">
+            <button
+              type="button"
+              id="modeDoublesBtn"
+              onclick="setMatchModalMode('doubles')"
+              class="px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer"
+            >
+              Parejas (2 vs 2)
+            </button>
+            <button
+              type="button"
+              id="modeSinglesBtn"
+              onclick="setMatchModalMode('singles')"
+              class="px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer"
+            >
+              Individual (1 vs 1)
+            </button>
+          </div>
+        </div>
+
+        <div id="matchModalError" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Pareja / Jugadora A</div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-slate-600">Jugadora A1</label>
+                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 cursor-pointer" title="Si es sustituta no suma puntos, sets ni juegos">
+                  <input id="matchSubA1" type="checkbox" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                  <span>Sustituta (no puntúa)</span>
+                </label>
+              </div>
+              <select id="matchTeamA1" onchange="syncSubCheckboxFromPlayer('matchTeamA1', 'matchSubA1')" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
+            </div>
+            <div id="matchTeamA2Wrap">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-slate-600">Jugadora A2</label>
+                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 cursor-pointer" title="Si es sustituta no suma puntos, sets ni juegos">
+                  <input id="matchSubA2" type="checkbox" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                  <span>Sustituta (no puntúa)</span>
+                </label>
+              </div>
+              <select id="matchTeamA2" onchange="syncSubCheckboxFromPlayer('matchTeamA2', 'matchSubA2')" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-sky-200 bg-sky-50/40 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Pareja / Jugadora B</div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-slate-600">Jugadora B1</label>
+                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 cursor-pointer" title="Si es sustituta no suma puntos, sets ni juegos">
+                  <input id="matchSubB1" type="checkbox" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                  <span>Sustituta (no puntúa)</span>
+                </label>
+              </div>
+              <select id="matchTeamB1" onchange="syncSubCheckboxFromPlayer('matchTeamB1', 'matchSubB1')" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
+            </div>
+            <div id="matchTeamB2Wrap">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-slate-600">Jugadora B2</label>
+                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 cursor-pointer" title="Si es sustituta no suma puntos, sets ni juegos">
+                  <input id="matchSubB2" type="checkbox" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                  <span>Sustituta (no puntúa)</span>
+                </label>
+              </div>
+              <select id="matchTeamB2" onchange="syncSubCheckboxFromPlayer('matchTeamB2', 'matchSubB2')" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Fecha del partido</span>
+            <span class="text-[11px] text-slate-500">Opcional (se sincroniza con Disponibilidad)</span>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha</label>
+            <input id="matchDateInput" type="date" class="w-full sm:w-56 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Resultado (juegos por set)</span>
+            <span class="text-[11px] text-slate-500">El Tie-break es informativo y no suma en sets ni juegos</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">Set 1</div>
+              <div class="flex items-center justify-center gap-1">
+                <input id="s1A" type="number" min="0" max="30" placeholder="A" class="w-11 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold" />
+                <span class="text-slate-400 font-bold">-</span>
+                <input id="s1B" type="number" min="0" max="30" placeholder="B" class="w-11 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold" />
+              </div>
+            </div>
+
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">Set 2</div>
+              <div class="flex items-center justify-center gap-1">
+                <input id="s2A" type="number" min="0" max="30" placeholder="A" class="w-11 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold" />
+                <span class="text-slate-400 font-bold">-</span>
+                <input id="s2B" type="number" min="0" max="30" placeholder="B" class="w-11 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold" />
+              </div>
+            </div>
+
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">Set 3</div>
+              <div class="flex items-center justify-center gap-1">
+                <input id="s3A" type="number" min="0" max="30" placeholder="A" class="w-11 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold" />
+                <span class="text-slate-400 font-bold">-</span>
+                <input id="s3B" type="number" min="0" max="30" placeholder="B" class="w-11 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold" />
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 p-2.5 rounded-xl border border-amber-200 text-center">
+              <div class="text-[11px] font-extrabold text-amber-800 mb-0.5">Tie-break</div>
+              <div class="text-[9px] font-semibold text-amber-700/90 mb-1">No suma</div>
+              <div class="flex items-center justify-center gap-1">
+                <input id="tbA" type="number" min="0" max="99" placeholder="A" class="w-11 px-1 py-1.5 rounded-lg border border-amber-300 bg-white text-center text-sm font-bold" />
+                <span class="text-amber-500 font-bold">-</span>
+                <input id="tbB" type="number" min="0" max="99" placeholder="B" class="w-11 px-1 py-1.5 rounded-lg border border-amber-300 bg-white text-center text-sm font-bold" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="clearMatchScoreInModal()"
+            class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+          >
+            Limpiar marcador
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeMatchModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Cancelar
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm cursor-pointer">
+              Guardar partido
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para ver foto ampliada -->
+  <div id="photoLightbox" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closePhotoLightbox()">
+    <div class="max-w-3xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800">
+        <div>
+          <h4 id="lightboxTitle" class="text-sm font-bold text-white"></h4>
+          <p id="lightboxMeta" class="text-xs text-slate-400"></p>
+        </div>
+        <button type="button" onclick="closePhotoLightbox()" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[72vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="" class="photo-negative-img max-h-[72vh] w-auto object-contain" />
+      </div>
+      <div id="lightboxNoteWrap" class="px-4 py-3 text-xs text-slate-300 border-t border-slate-800 hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN Y ESTADO PRINCIPAL DE LA APLICACIÓN WEB
+    // =========================================================================
+    const STORAGE_KEY = 'padel_ranking_femenino_v2026_1';
+    const POINTS_PER_WIN = 3;
+    const ACTIVE_SEASON = '2026-2027';
+    const DEFAULT_EDITOR_PIN = '2026';
+
+    let memoryFallbackState = null;
+    let storageAvailable = true;
+    let feedbackTimeoutId = null;
+
+    function showFeedback(message, type = 'info') {
+      const banner = document.getElementById('feedbackBanner');
+      const inner = document.getElementById('feedbackBannerInner');
+      const text = document.getElementById('feedbackBannerText');
+      if (!banner || !inner || !text) return;
+
+      const styles = {
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        error: 'bg-rose-50 border-rose-200 text-rose-900',
+        warning: 'bg-amber-50 border-amber-200 text-amber-900',
+        info: 'bg-sky-50 border-sky-200 text-sky-900'
+      };
+
+      inner.className = `px-4 py-3 rounded-xl border text-xs font-bold flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
+      text.textContent = message;
+      banner.classList.remove('hidden');
+
+      if (feedbackTimeoutId) clearTimeout(feedbackTimeoutId);
+      feedbackTimeoutId = setTimeout(() => {
+        hideFeedbackBanner();
+      }, 4500);
+    }
+
+    function hideFeedbackBanner() {
+      const banner = document.getElementById('feedbackBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function getPointsPerWinForGroup(groupId) {
+      if (groupId === 'plata') return 2;
+      if (groupId === 'bronce') return 1;
+      return POINTS_PER_WIN;
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
+    }
+
+    function makePlayers(names) {
+      return names.map((name, idx) => ({
+        id: 'p_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        isSubstitute: false
+      }));
+    }
+
+    // Genera un ciclo equilibrado de parejas y enfrentamientos para N jugadoras
+    function createCompletePairAndOpponentMatches(players) {
+      const n = players.length;
+      if (n < 2) return [];
+      const p = (i) => players[i % n].id;
+
+      if (n < 4) {
+        return [
+          {
+            id: uid('m'),
+            number: 1,
+            mode: 'singles',
+            teamA: [p(0)],
+            teamB: [p(1)],
+            substitutes: [],
+            sets: [],
+            tieBreak: null,
+            scheduledDate: '',
+            scheduledTime: '',
+            scheduledCourt: ''
+          }
+        ];
+      }
+
+      const allPairs = [];
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          allPairs.push([i, j]);
+        }
+      }
+
+      const pairsPool = [...allPairs];
+      for (let i = pairsPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairsPool[i], pairsPool[j]] = [pairsPool[j], pairsPool[i]];
+      }
+
+      const usedPair = new Array(pairsPool.length).fill(false);
+      const oppCounts = Array.from({ length: n }, () => new Array(n).fill(0));
+      const blueprints = [];
+      const totalMatches = Math.floor(allPairs.length / 2);
+
+      for (let m = 0; m < totalMatches; m++) {
+        let idxA = -1;
+        for (let i = 0; i < pairsPool.length; i++) {
+          if (!usedPair[i]) {
+            idxA = i;
+            break;
+          }
+        }
+        if (idxA === -1) break;
+        usedPair[idxA] = true;
+        const pairA = pairsPool[idxA];
+
+        let bestIdxB = -1;
+        let bestScore = Infinity;
+
+        for (let j = 0; j < pairsPool.length; j++) {
+          if (usedPair[j]) continue;
+          const pairB = pairsPool[j];
+          if (
+            pairB[0] === pairA[0] || pairB[0] === pairA[1] ||
+            pairB[1] === pairA[0] || pairB[1] === pairA[1]
+          ) {
+            continue;
+          }
+
+          let clashSum = 0;
+          let unplayedBonus = 0;
+          for (const a of pairA) {
+            for (const b of pairB) {
+              clashSum += oppCounts[a][b];
+              if (oppCounts[a][b] === 0) unplayedBonus -= 3;
+            }
+          }
+          const score = clashSum * 10 + unplayedBonus + Math.random() * 0.25;
+          if (score < bestScore) {
+            bestScore = score;
+            bestIdxB = j;
+          }
+        }
+
+        if (bestIdxB !== -1) {
+          usedPair[bestIdxB] = true;
+          const pairB = pairsPool[bestIdxB];
+          for (const a of pairA) {
+            for (const b of pairB) {
+              oppCounts[a][b] += 1;
+              oppCounts[b][a] += 1;
+            }
+          }
+          blueprints.push({
+            mode: 'doubles',
+            teamA: [p(pairA[0]), p(pairA[1])],
+            teamB: [p(pairB[0]), p(pairB[1])],
+            sets: [],
+            tieBreak: null
+          });
+        }
+      }
+
+      return blueprints.map((bp, idx) => ({
+        id: uid('m'),
+        number: idx + 1,
+        mode: bp.mode,
+        teamA: bp.teamA,
+        teamB: bp.teamB,
+        substitutes: [],
+        sets: bp.sets,
+        tieBreak: null,
+        scheduledDate: '',
+        scheduledTime: '',
+        scheduledCourt: ''
+      }));
+    }
+
+    function createDefaultGroupMatches(players) {
+      return createCompletePairAndOpponentMatches(players);
+    }
+
+    function createInitialState() {
+      const previa1Players = makePlayers([
+        'Bea', 'Sara C', 'Esther', 'Paula',
+        'Gema', 'Isa', 'Inma', 'Rosa',
+        'Jugadora 9 (G1)', 'Jugadora 10 (G1)', 'Jugadora 11 (G1)', 'Jugadora 12 (G1)'
+      ]);
+      const previa2Players = makePlayers([
+        'María', 'Carol', 'Linda', 'Prisca',
+        'Olalla', 'Lucía', 'Sonia', 'Vicky',
+        'Jugadora 9 (G2)', 'Jugadora 10 (G2)', 'Jugadora 11 (G2)', 'Jugadora 12 (G2)'
+      ]);
+      const previa3Players = makePlayers([
+        'Patri', 'Belén', 'Nuria', 'Vane V',
+        'Cris', 'Sara M', 'Uxía', 'Vane B',
+        'Jugadora 9 (G3)', 'Jugadora 10 (G3)', 'Jugadora 11 (G3)', 'Jugadora 12 (G3)'
+      ]);
+
+      const oroPlayers = makePlayers([
+        'Jugadora Oro 1', 'Jugadora Oro 2', 'Jugadora Oro 3', 'Jugadora Oro 4',
+        'Jugadora Oro 5', 'Jugadora Oro 6', 'Jugadora Oro 7', 'Jugadora Oro 8',
+        'Jugadora Oro 9', 'Jugadora Oro 10', 'Jugadora Oro 11', 'Jugadora Oro 12'
+      ]);
+      const plataPlayers = makePlayers([
+        'Jugadora Plata 1', 'Jugadora Plata 2', 'Jugadora Plata 3', 'Jugadora Plata 4',
+        'Jugadora Plata 5', 'Jugadora Plata 6', 'Jugadora Plata 7', 'Jugadora Plata 8',
+        'Jugadora Plata 9', 'Jugadora Plata 10', 'Jugadora Plata 11', 'Jugadora Plata 12'
+      ]);
+      const broncePlayers = makePlayers([
+        'Jugadora Bronce 1', 'Jugadora Bronce 2', 'Jugadora Bronce 3', 'Jugadora Bronce 4',
+        'Jugadora Bronce 5', 'Jugadora Bronce 6', 'Jugadora Bronce 7', 'Jugadora Bronce 8',
+        'Jugadora Bronce 9', 'Jugadora Bronce 10', 'Jugadora Bronce 11', 'Jugadora Bronce 12'
+      ]);
+
+      return {
+        activeTab: 'oro',
+        photoFilter: 'all',
+        lastDrawnEventId: null,
+        drawMode: 'weighted',
+        isEditorMode: true,
+        editorConfig: {
+          pin: DEFAULT_EDITOR_PIN,
+          unlocked: true
+        },
+        rulesFiles: [],
+        groups: {
+          previa_1: {
+            id: 'previa_1',
+            name: 'Grupo 1',
+            players: previa1Players,
+            matches: createDefaultGroupMatches(previa1Players)
+          },
+          previa_2: {
+            id: 'previa_2',
+            name: 'Grupo 2',
+            players: previa2Players,
+            matches: createDefaultGroupMatches(previa2Players)
+          },
+          previa_3: {
+            id: 'previa_3',
+            name: 'Grupo 3',
+            players: previa3Players,
+            matches: createDefaultGroupMatches(previa3Players)
+          },
+          oro: {
+            id: 'oro',
+            name: '🥇 Grupo Oro',
+            players: oroPlayers,
+            matches: createDefaultGroupMatches(oroPlayers)
+          },
+          plata: {
+            id: 'plata',
+            name: '🥈 Grupo Plata',
+            players: plataPlayers,
+            matches: createDefaultGroupMatches(plataPlayers)
+          },
+          bronce: {
+            id: 'bronce',
+            name: '🥉 Grupo Bronce',
+            players: broncePlayers,
+            matches: createDefaultGroupMatches(broncePlayers)
+          }
+        },
+        photos: [],
+        availability: {},
+        events: [
+          {
+            id: uid('ev'),
+            title: 'Cena de inicio de ranking',
+            date: '2026-12-19',
+            time: '21:30',
+            place: 'Restaurante del Club / Centro',
+            note: 'Para celebrar los primeros partidos de la temporada.',
+            votes: 6,
+            isWinner: false
+          },
+          {
+            id: uid('ev'),
+            title: 'Cena por grupos (Oro / Plata / Bronce)',
+            date: '2027-01-16',
+            time: '21:00',
+            place: 'Por confirmar',
+            note: 'Cena informal después de jugar por la tarde.',
+            votes: 4,
+            isWinner: false
+          }
+        ]
+      };
+    }
+
+    function normalizeState(raw) {
+      const base = createInitialState();
+      const validTabs = ['oro', 'plata', 'bronce', 'general', 'disponibilidad', 'estadisticas', 'eventos', 'fotos', 'normas'];
+      const requestedTab = raw && validTabs.includes(raw.activeTab) ? raw.activeTab : 'oro';
+
+      const merged = {
+        ...base,
+        ...raw,
+        activeTab: requestedTab,
+        groups: {}
+      };
+
+      const groupKeys = ['previa_1', 'previa_2', 'previa_3', 'oro', 'plata', 'bronce'];
+      groupKeys.forEach((key) => {
+        const g = raw.groups && raw.groups[key] ? raw.groups[key] : base.groups[key];
+        const players = Array.isArray(g.players) && g.players.length > 0
+          ? g.players.map((p) => ({ ...p, isSubstitute: Boolean(p.isSubstitute) }))
+          : [...base.groups[key].players];
+
+        let matches = Array.isArray(g.matches) && g.matches.length > 0
+          ? g.matches
+          : createDefaultGroupMatches(players);
+
+        matches = matches.map((m, idx) => ({
+          id: m.id || uid('m'),
+          number: idx + 1,
+          mode: m.mode === 'singles' ? 'singles' : 'doubles',
+          teamA: Array.isArray(m.teamA) ? m.teamA : [],
+          teamB: Array.isArray(m.teamB) ? m.teamB : [],
+          substitutes: Array.isArray(m.substitutes) ? m.substitutes : [],
+          sets: Array.isArray(m.sets) ? m.sets : [],
+          tieBreak: m.tieBreak && typeof m.tieBreak.a === 'number' && typeof m.tieBreak.b === 'number'
+            ? { a: m.tieBreak.a, b: m.tieBreak.b }
+            : null,
+          scheduledDate: typeof m.scheduledDate === 'string' ? m.scheduledDate : '',
+          scheduledTime: typeof m.scheduledTime === 'string' ? m.scheduledTime : '',
+          scheduledCourt: typeof m.scheduledCourt === 'string' ? m.scheduledCourt : ''
+        }));
+
+        merged.groups[key] = {
+          id: key,
+          name: g.name || base.groups[key].name,
+          players,
+          matches
+        };
+      });
+
+      merged.photos = Array.isArray(raw.photos) ? raw.photos : [];
+      merged.events = Array.isArray(raw.events) ? raw.events : base.events;
+      merged.availability = raw.availability && typeof raw.availability === 'object' ? raw.availability : {};
+      merged.rulesFiles = Array.isArray(raw.rulesFiles) && raw.rulesFiles.length > 0 ? [raw.rulesFiles[0]] : [];
+      merged.isEditorMode = typeof raw.isEditorMode === 'boolean' ? raw.isEditorMode : true;
+      merged.editorConfig = raw.editorConfig && typeof raw.editorConfig === 'object'
+        ? { pin: String(raw.editorConfig.pin || DEFAULT_EDITOR_PIN), unlocked: Boolean(raw.editorConfig.unlocked) }
+        : { pin: DEFAULT_EDITOR_PIN, unlocked: true };
+
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.groups) {
+            return normalizeState(parsed);
+          }
+        }
+      } catch (e) {
+        storageAvailable = false;
+      }
+      const initial = createInitialState();
+      memoryFallbackState = initial;
+      return initial;
+    }
+
+    function saveState() {
+      memoryFallbackState = state;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+      updateStorageNotice();
+    }
+
+    function updateStorageNotice() {
+      const notice = document.getElementById('storageNotice');
+      if (!notice) return;
+      notice.classList.toggle('hidden', storageAvailable);
+    }
+
+    let state = loadState();
+    let editingPlayersGroupId = null;
+    let quickAddGroupId = null;
+    let editingMatchContext = { groupId: null, matchId: null, mode: 'doubles' };
+    let modalDraftPlayers = [];
+    let statsGroupFilter = 'all';
+    let statsSearchQuery = '';
+    let availabilityGroupFilter = 'oro';
+
+    function ensureEditorConfig() {
+      if (!state.editorConfig) {
+        state.editorConfig = { pin: DEFAULT_EDITOR_PIN, unlocked: true };
+      }
+      if (typeof state.isEditorMode !== 'boolean') {
+        state.isEditorMode = true;
+      }
+    }
+
+    function applyEditorModeClass() {
+      ensureEditorConfig();
+      const active = Boolean(state.isEditorMode && state.editorConfig.unlocked);
+      document.body.classList.toggle('viewer-mode', !active);
+      const badge = document.getElementById('editorRoleBadge');
+      const toggleBtn = document.getElementById('editorModeToggleBtn');
+      const pinBtn = document.getElementById('editorChangePinBtn');
+
+      if (badge) {
+        badge.textContent = active ? '✍️ Modo Editora (Tú)' : '👀 Modo Lectura (Chicas)';
+        badge.className = active
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400/20 text-emerald-200 border border-emerald-400/40'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-400/20 text-sky-200 border border-sky-400/40';
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = active ? '🔒 Pasar a vista lectura' : '🔑 Entrar como editora';
+      }
+      if (pinBtn) {
+        pinBtn.style.display = active ? 'inline-flex' : 'none';
+      }
+    }
+
+    function toggleEditorMode() {
+      ensureEditorConfig();
+      const currentlyEditor = Boolean(state.isEditorMode && state.editorConfig.unlocked);
+      if (currentlyEditor) {
+        state.isEditorMode = false;
+        saveState();
+        applyEditorModeClass();
+        render();
+        showFeedback('Vista de lectura activada.', 'info');
+        return;
+      }
+      if (state.editorConfig.unlocked) {
+        state.isEditorMode = true;
+        saveState();
+        applyEditorModeClass();
+        render();
+        showFeedback('Modo editora activado.', 'success');
+        return;
+      }
+      const entered = prompt('Introduce tu PIN de editora (por defecto: 2026):');
+      if (entered === null) return;
+      if (entered.trim() === String(state.editorConfig.pin || DEFAULT_EDITOR_PIN)) {
+        state.editorConfig.unlocked = true;
+        state.isEditorMode = true;
+        saveState();
+        applyEditorModeClass();
+        render();
+        showFeedback('PIN correcto. Modo editora desbloqueado.', 'success');
+      } else {
+        showFeedback('PIN incorrecto. Solo la editora con el PIN puede modificar el ranking.', 'error');
+      }
+    }
+
+    function lockEditorWithPin() {
+      ensureEditorConfig();
+      const currentPin = prompt('Elige o confirma tu PIN de editora para bloquear/proteger la edición:', state.editorConfig.pin || DEFAULT_EDITOR_PIN);
+      if (currentPin === null) return;
+      const cleanPin = currentPin.trim();
+      if (cleanPin.length < 4) {
+        showFeedback('El PIN debe tener al menos 4 caracteres.', 'warning');
+        return;
+      }
+      state.editorConfig.pin = cleanPin;
+      state.editorConfig.unlocked = false;
+      state.isEditorMode = false;
+      saveState();
+      applyEditorModeClass();
+      render();
+      showFeedback('PIN guardado y modo lectura activado.', 'success');
+    }
+
+    function scrollTopNav(delta) {
+      const el = document.getElementById('topNavScroll');
+      if (el) el.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      render();
+    }
+
+    function updateTabButtons() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const tab = btn.dataset.tab;
+        const isActive = tab === state.activeTab;
+
+        if (tab === 'oro') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-amber-200 text-amber-950 ring-2 ring-amber-300 shadow-sm'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-amber-100/90 text-amber-950 hover:bg-amber-200 border border-amber-200/80';
+        } else if (tab === 'plata') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-slate-200 text-slate-900 ring-2 ring-slate-300 shadow-sm'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200/80';
+        } else if (tab === 'bronce') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-orange-200 text-orange-950 ring-2 ring-orange-300 shadow-sm'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-orange-100/90 text-orange-950 hover:bg-orange-200 border border-orange-200/80';
+        } else if (tab === 'general') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-emerald-200 text-emerald-950 ring-2 ring-emerald-300 shadow-sm border border-emerald-300'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-emerald-100 text-emerald-900 hover:bg-emerald-200 border border-emerald-200';
+        } else if (tab === 'estadisticas') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-950 ring-2 ring-white shadow-sm border border-slate-200'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-900 hover:bg-slate-100 border border-slate-200';
+        } else if (tab === 'disponibilidad') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-purple-200 text-purple-950 ring-2 ring-purple-300 shadow-sm border border-purple-300'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-purple-100 text-purple-900 hover:bg-purple-200 border border-purple-200';
+        } else if (tab === 'fotos') {
+          btn.className = isActive
+            ? 'tab-btn fotos-film-tab fotos-film-tab-active shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer border'
+            : 'tab-btn fotos-film-tab shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer border hover:brightness-110';
+        } else if (tab === 'eventos') {
+          btn.className = isActive
+            ? 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer glitter-tab glitter-tab-active'
+            : 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer glitter-tab hover:brightness-105';
+        } else if (tab === 'normas') {
+          btn.className = isActive
+            ? 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 cursor-pointer bg-cyan-200 text-cyan-950 ring-2 ring-cyan-300 shadow-sm border border-cyan-300'
+            : 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 cursor-pointer bg-blue-900/90 text-cyan-100 hover:bg-blue-800 border border-cyan-400/40';
+        } else if (isActive) {
+          btn.className = 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-emerald-500 text-slate-950 shadow-sm';
+        } else {
+          btn.className = 'tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-slate-800/90 text-slate-200 hover:bg-slate-700';
+        }
+      });
+    }
+
+    // =========================================================================
+    // CÁLCULO DE PARTIDOS Y CLASIFICACIONES
+    // =========================================================================
+    function evaluateMatch(match) {
+      const validSets = (match.sets || []).filter(
+        (s) => s && typeof s.a === 'number' && typeof s.b === 'number' && !Number.isNaN(s.a) && !Number.isNaN(s.b)
+      );
+
+      let setsA = 0;
+      let setsB = 0;
+      let gamesA = 0;
+      let gamesB = 0;
+
+      validSets.forEach((s) => {
+        gamesA += s.a;
+        gamesB += s.b;
+        if (s.a > s.b) setsA += 1;
+        else if (s.b > s.a) setsB += 1;
+      });
+
+      const hasResult = validSets.length > 0 && setsA !== setsB;
+      const winnerSide = hasResult ? (setsA > setsB ? 'A' : 'B') : null;
+
+      const hasTieBreak = match.tieBreak && typeof match.tieBreak.a === 'number' && typeof match.tieBreak.b === 'number' && !Number.isNaN(match.tieBreak.a) && !Number.isNaN(match.tieBreak.b);
+      const tieBreakText = hasTieBreak ? `TB ${match.tieBreak.a}-${match.tieBreak.b}` : '';
+
+      return {
+        hasResult,
+        setsA,
+        setsB,
+        gamesA,
+        gamesB,
+        winnerSide,
+        hasTieBreak,
+        tieBreakText,
+        scoreText: validSets.length > 0 ? validSets.map((s) => `${s.a}-${s.b}`).join(' / ') : 'Pendiente'
+      };
+    }
+
+    function computeGroupStandings(group) {
+      const groupPointsPerWin = getPointsPerWinForGroup(group.id);
+      const statsMap = new Map();
+      const playerSubFlag = new Map();
+
+      group.players.forEach((p, idx) => {
+        playerSubFlag.set(p.id, Boolean(p.isSubstitute));
+        statsMap.set(p.id, {
+          playerId: p.id,
+          name: p.name,
+          isSubstitute: Boolean(p.isSubstitute),
+          initialIndex: idx,
+          points: 0,
+          played: 0,
+          wins: 0,
+          losses: 0,
+          setsWon: 0,
+          setsLost: 0,
+          setDiff: 0,
+          gamesWon: 0,
+          gamesLost: 0,
+          gameDiff: 0
+        });
+      });
+
+      group.matches.forEach((match) => {
+        const ev = evaluateMatch(match);
+        if (!ev.hasResult) return;
+
+        const matchSubs = new Set(Array.isArray(match.substitutes) ? match.substitutes : []);
+        const isSubInMatch = (id) => Boolean(playerSubFlag.get(id)) || matchSubs.has(id);
+
+        const sideA = (match.mode === 'singles' ? [match.teamA[0]] : match.teamA).filter((id) => statsMap.has(id));
+        const sideB = (match.mode === 'singles' ? [match.teamB[0]] : match.teamB).filter((id) => statsMap.has(id));
+
+        const uniqueA = [...new Set(sideA)];
+        const uniqueB = [...new Set(sideB)];
+        const totalMatchSets = ev.setsA + ev.setsB;
+
+        uniqueA.forEach((id) => {
+          if (isSubInMatch(id)) return;
+          const st = statsMap.get(id);
+          st.played += totalMatchSets;
+          st.setsWon += ev.setsA;
+          st.setsLost += ev.setsB;
+          st.setDiff = st.setsWon - st.setsLost;
+          st.gamesWon += ev.gamesA;
+          st.gamesLost += ev.gamesB;
+          st.gameDiff = st.gamesWon - st.gamesLost;
+          if (ev.winnerSide === 'A') {
+            st.wins += 1;
+            st.points += groupPointsPerWin;
+          } else {
+            st.losses += 1;
+          }
+        });
+
+        uniqueB.forEach((id) => {
+          if (isSubInMatch(id)) return;
+          const st = statsMap.get(id);
+          st.played += totalMatchSets;
+          st.setsWon += ev.setsB;
+          st.setsLost += ev.setsA;
+          st.setDiff = st.setsWon - st.setsLost;
+          st.gamesWon += ev.gamesB;
+          st.gamesLost += ev.gamesA;
+          st.gameDiff = st.gamesWon - st.gamesLost;
+          if (ev.winnerSide === 'B') {
+            st.wins += 1;
+            st.points += groupPointsPerWin;
+          } else {
+            st.losses += 1;
+          }
+        });
+      });
+
+      const list = Array.from(statsMap.values());
+      list.sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.setDiff !== a.setDiff) return b.setDiff - a.setDiff;
+        if (b.gameDiff !== a.gameDiff) return b.gameDiff - a.gameDiff;
+        if (b.gamesWon !== a.gamesWon) return b.gamesWon - a.gamesWon;
+        return a.initialIndex - b.initialIndex;
+      });
+
+      return list.map((row, idx) => ({
+        ...row,
+        rank: idx + 1
+      }));
+    }
+
+    function formatDiff(val) {
+      if (val > 0) return `<span class="text-emerald-700 font-bold">+${val}</span>`;
+      if (val < 0) return `<span class="text-rose-600 font-bold">${val}</span>`;
+      return `<span class="text-slate-500 font-semibold">0</span>`;
+    }
+
+    function formatSinglePlayerInMatch(group, match, playerId) {
+      const found = group.players.find((p) => p.id === playerId);
+      const name = found ? found.name : 'Jugadora';
+      const matchSubs = Array.isArray(match.substitutes) ? match.substitutes : [];
+      const isSub = (found && found.isSubstitute) || matchSubs.includes(playerId);
+      return isSub ? `${name} (Sustituta)` : name;
+    }
+
+    function formatTeamLabel(group, match, side) {
+      const ids = side === 'A' ? match.teamA : match.teamB;
+      if (match.mode === 'singles') {
+        return formatSinglePlayerInMatch(group, match, ids[0]);
+      }
+      const p1 = formatSinglePlayerInMatch(group, match, ids[0]);
+      const p2 = formatSinglePlayerInMatch(group, match, ids[1]);
+      return `${p1} & ${p2}`;
+    }
+
+    // =========================================================================
+    // RENDERIZADO GENERAL
+    // =========================================================================
+    function render() {
+      updateTabButtons();
+      updateStorageNotice();
+      applyEditorModeClass();
+      const container = document.getElementById('appContent');
+      if (!container) return;
+
+      if (['oro', 'plata', 'bronce'].includes(state.activeTab)) {
+        container.innerHTML = renderDivisionTab(state.activeTab);
+      } else if (state.activeTab === 'general') {
+        container.innerHTML = renderGeneralTab();
+      } else if (state.activeTab === 'fotos') {
+        container.innerHTML = renderPhotosTab();
+      } else if (state.activeTab === 'eventos') {
+        container.innerHTML = renderEventsTab();
+      } else if (state.activeTab === 'estadisticas') {
+        container.innerHTML = renderStatsTab();
+      } else if (state.activeTab === 'disponibilidad') {
+        container.innerHTML = renderAvailabilityTab();
+      } else if (state.activeTab === 'normas') {
+        container.innerHTML = renderRulesTab();
+      } else {
+        state.activeTab = 'oro';
+        container.innerHTML = renderDivisionTab('oro');
+      }
+    }
+
+    function renderDivisionTab(groupId) {
+      const group = state.groups[groupId];
+      return `
+        <div class="space-y-5">
+          ${renderCompactGroupCard(group, { fullWidth: true })}
+        </div>
+      `;
+    }
+
+    function renderCompactGroupCard(group, opts = {}) {
+      const standings = computeGroupStandings(group);
+      const completedCount = group.matches.filter((m) => evaluateMatch(m).hasResult).length;
+
+      const divisionCardStyle =
+        group.id === 'oro'
+          ? 'bg-amber-50/80 border-amber-200'
+          : group.id === 'plata'
+          ? 'bg-slate-100/85 border-slate-300'
+          : group.id === 'bronce'
+          ? 'bg-orange-50/85 border-orange-200'
+          : 'bg-white border-slate-200';
+
+      return `
+        <section class="rounded-2xl border shadow-xs overflow-hidden flex flex-col ${divisionCardStyle}">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="font-extrabold text-base text-slate-900">${escapeHtml(group.name)}</h2>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                ${completedCount}/${group.matches.length} jugados
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-bold">
+                +${getPointsPerWinForGroup(group.id)} ${getPointsPerWinForGroup(group.id) === 1 ? 'pt' : 'pts'}/vic
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                class="editor-only px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition cursor-pointer"
+                onclick="quickAddPlayerToGroup('${group.id}')"
+                title="Añadir nueva jugadora a este grupo"
+              >
+                + Jugadora
+              </button>
+              <button
+                type="button"
+                class="editor-only px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold transition cursor-pointer"
+                onclick="openPlayersModal('${group.id}')"
+              >
+                ✏️ Jugadoras (${group.players.length})
+              </button>
+              <button
+                type="button"
+                class="editor-only px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition cursor-pointer"
+                onclick="drawGroupMatches('${group.id}')"
+                title="Sortear emparejamientos del grupo"
+              >
+                🎲 Sortear Partidos
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100/90 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                  <th class="sticky-col-1 bg-slate-100 py-2 px-2.5 font-extrabold w-11 text-center">#</th>
+                  <th class="sticky-col-2 bg-slate-100 py-2 px-2.5 font-extrabold min-w-[135px]">Jugadora</th>
+                  <th class="py-2 px-2 font-extrabold text-center">Pts</th>
+                  <th class="py-2 px-2 font-bold text-center">V</th>
+                  <th class="py-2 px-2 font-bold text-center">D</th>
+                  <th class="py-2 px-2 font-bold text-center">SG</th>
+                  <th class="py-2 px-2 font-bold text-center">SP</th>
+                  <th class="py-2 px-2 font-bold text-center">JG</th>
+                  <th class="py-2 px-2 font-bold text-center">JP</th>
+                  <th class="py-2 px-2 font-bold text-center">Dif. Sets</th>
+                  <th class="py-2 px-2 font-bold text-center">Dif. Juegos</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${standings.map((row) => {
+                  let rankBadge = `<span class="text-slate-500 font-bold">${row.rank}</span>`;
+                  if (row.rank === 1) rankBadge = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[11px]">1</span>`;
+                  else if (row.rank === 2) rankBadge = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200 text-slate-800 font-extrabold text-[11px]">2</span>`;
+                  else if (row.rank === 3) rankBadge = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-orange-100 text-orange-800 font-extrabold text-[11px]">3</span>`;
+
+                  return `
+                    <tr class="hover:bg-slate-50/90 transition">
+                      <td class="sticky-col-1 bg-white py-2 px-2.5 text-center border-r border-slate-100">${rankBadge}</td>
+                      <td class="sticky-col-2 bg-white py-2 px-2.5 font-semibold text-slate-800 border-r border-slate-100 truncate max-w-[180px]" title="${escapeHtml(row.name)}${row.isSubstitute ? ' (Sustituta · No puntúa)' : ''}">
+                        <span>${escapeHtml(row.name)}</span>
+                        ${row.isSubstitute ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold uppercase">Sustituta</span>` : ''}
+                      </td>
+                      <td class="py-2 px-2 text-center font-extrabold text-slate-900 bg-emerald-50/40">${row.points}</td>
+                      <td class="py-2 px-2 text-center text-slate-700 font-semibold">${row.wins}</td>
+                      <td class="py-2 px-2 text-center text-rose-600 font-semibold">${row.losses}</td>
+                      <td class="py-2 px-2 text-center text-slate-700 font-semibold">${row.setsWon}</td>
+                      <td class="py-2 px-2 text-center text-slate-600 font-medium">${row.setsLost}</td>
+                      <td class="py-2 px-2 text-center text-slate-700 font-semibold">${row.gamesWon}</td>
+                      <td class="py-2 px-2 text-center text-slate-600 font-medium">${row.gamesLost}</td>
+                      <td class="py-2 px-2 text-center">${formatDiff(row.setDiff)}</td>
+                      <td class="py-2 px-2 text-center">${formatDiff(row.gameDiff)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-3.5 bg-slate-50/50 border-t border-slate-200 space-y-2.5 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                Partidos del grupo (${group.matches.length})
+              </span>
+              <button
+                type="button"
+                class="editor-only text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition cursor-pointer"
+                onclick="addMatchToGroup('${group.id}')"
+              >
+                + Añadir partido
+              </button>
+            </div>
+
+            <div class="space-y-2 ${opts.fullWidth ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5 space-y-0' : ''}">
+              ${group.matches.map((match, index) => {
+                const ev = evaluateMatch(match);
+                const labelA = formatTeamLabel(group, match, 'A');
+                const labelB = formatTeamLabel(group, match, 'B');
+                const modeTag = match.mode === 'singles' ? '1v1' : '2v2';
+
+                return `
+                  <div class="p-2.5 rounded-xl bg-white border ${ev.hasResult ? 'border-slate-200' : 'border-dashed border-slate-300'} flex items-center justify-between gap-2 shadow-2xs">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                        <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                          P${index + 1} · ${modeTag}
+                        </span>
+                        ${
+                          match.scheduledDate
+                            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
+                                🗓️ ${escapeHtml(formatShortSchedule(match.scheduledDate))}
+                              </span>`
+                            : ''
+                        }
+                        ${
+                          ev.hasResult
+                            ? `<span class="text-[11px] font-extrabold text-emerald-700">${ev.scoreText}</span>`
+                            : `<span class="text-[10px] font-semibold text-amber-600">Sin resultado</span>`
+                        }
+                        ${
+                          ev.hasTieBreak
+                            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200" title="Tie-break informativo (no suma al resultado)">${ev.tieBreakText}</span>`
+                            : ''
+                        }
+                      </div>
+                      <div class="text-xs leading-snug truncate ${ev.winnerSide === 'A' ? 'font-extrabold text-slate-900' : 'font-medium text-slate-700'}" title="${escapeHtml(labelA)}">
+                        ${ev.winnerSide === 'A' ? '🏆 ' : ''}${escapeHtml(labelA)}
+                      </div>
+                      <div class="text-xs leading-snug truncate ${ev.winnerSide === 'B' ? 'font-extrabold text-slate-900' : 'font-medium text-slate-700'}" title="${escapeHtml(labelB)}">
+                        ${ev.winnerSide === 'B' ? '🏆 ' : ''}${escapeHtml(labelB)}
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onclick="openMatchModal('${group.id}', '${match.id}')"
+                        class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition cursor-pointer"
+                      >
+                        Editar
+                      </button>
+                      ${
+                        group.matches.length > 1
+                          ? `<button
+                              type="button"
+                              onclick="deleteMatchFromGroup('${group.id}', '${match.id}')"
+                              title="Eliminar partido"
+                              class="editor-only px-2 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 text-[11px] font-bold transition cursor-pointer"
+                            >
+                              ✕
+                            </button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function drawGroupMatches(groupId) {
+      const group = state.groups[groupId];
+      if (!group) return;
+
+      const shuffled = [...group.players];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      group.matches = createCompletePairAndOpponentMatches(shuffled);
+      saveState();
+      render();
+      showFeedback(`Partidos sorteados para ${group.name}.`, 'success');
+    }
+
+    function addMatchToGroup(groupId) {
+      const group = state.groups[groupId];
+      if (!group || group.players.length < 2) return;
+      const p = group.players;
+      const idx = group.matches.length;
+      const newMatch = {
+        id: uid('m'),
+        number: idx + 1,
+        mode: p.length >= 4 ? 'doubles' : 'singles',
+        teamA: p.length >= 4
+          ? [p[idx % p.length].id, p[(idx + 1) % p.length].id]
+          : [p[idx % p.length].id],
+        teamB: p.length >= 4
+          ? [p[(idx + 2) % p.length].id, p[(idx + 3) % p.length].id]
+          : [p[(idx + 1) % p.length].id],
+        substitutes: [],
+        tieBreak: null,
+        sets: [],
+        scheduledDate: '',
+        scheduledTime: '',
+        scheduledCourt: ''
+      };
+      group.matches.push(newMatch);
+      saveState();
+      render();
+      openMatchModal(groupId, newMatch.id);
+    }
+
+    function deleteMatchFromGroup(groupId, matchId) {
+      const group = state.groups[groupId];
+      if (!group || group.matches.length <= 1) return;
+      group.matches = group.matches
+        .filter((m) => m.id !== matchId)
+        .map((m, idx) => ({ ...m, number: idx + 1 }));
+      saveState();
+      render();
+      showFeedback('Partido eliminado.', 'info');
+    }
+
+    // =========================================================================
+    // MODAL AÑADIR JUGADORA RÁPIDO
+    // =========================================================================
+    function quickAddPlayerToGroup(groupId) {
+      const group = state.groups[groupId];
+      if (!group) return;
+      quickAddGroupId = groupId;
+      document.getElementById('quickAddPlayerTitle').textContent = `Añadir jugadora · ${group.name}`;
+      const nameInput = document.getElementById('quickAddPlayerNameInput');
+      const subCheckbox = document.getElementById('quickAddPlayerSubCheckbox');
+      nameInput.value = '';
+      subCheckbox.checked = false;
+
+      const modal = document.getElementById('quickAddPlayerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      nameInput.focus();
+    }
+
+    function closeQuickAddPlayerModal() {
+      quickAddGroupId = null;
+      const modal = document.getElementById('quickAddPlayerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitQuickAddPlayer(event) {
+      event.preventDefault();
+      if (!quickAddGroupId) return;
+      const group = state.groups[quickAddGroupId];
+      if (!group) return;
+
+      const cleanName = document.getElementById('quickAddPlayerNameInput').value.trim();
+      if (!cleanName) return;
+      const isSub = Boolean(document.getElementById('quickAddPlayerSubCheckbox').checked);
+
+      group.players.push({
+        id: uid('p'),
+        name: cleanName,
+        isSubstitute: isSub
+      });
+
+      saveState();
+      closeQuickAddPlayerModal();
+      render();
+      showFeedback(`${cleanName} añadida a ${group.name}${isSub ? ' como sustituta' : ''}.`, 'success');
+    }
+
+    // =========================================================================
+    // MODAL EDITAR JUGADORAS DEL GRUPO
+    // =========================================================================
+    function renderModalPlayersInputs() {
+      const countLabel = document.getElementById('modalPlayersCountLabel');
+      if (countLabel) {
+        countLabel.textContent = `Jugadoras (${modalDraftPlayers.length})`;
+      }
+      const inputsWrap = document.getElementById('modalPlayersInputs');
+      if (!inputsWrap) return;
+
+      inputsWrap.innerHTML = modalDraftPlayers
+        .map(
+          (pl, i) => `
+          <div class="bg-slate-50/70 p-2.5 rounded-xl border ${pl.isSubstitute ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200'} space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-semibold text-slate-500">Jugadora ${i + 1}</label>
+              ${
+                modalDraftPlayers.length > 2
+                  ? `<button
+                      type="button"
+                      onclick="removePlayerRowInModal('${pl.id}')"
+                      title="Eliminar jugadora"
+                      class="text-[10px] font-bold text-rose-600 hover:bg-rose-50 px-1.5 py-0.5 rounded cursor-pointer"
+                    >
+                      ✕ Quitar
+                    </button>`
+                  : ''
+              }
+            </div>
+            <input
+              type="text"
+              data-player-id="${pl.id}"
+              value="${escapeAttr(pl.name)}"
+              oninput="updateDraftPlayerName('${pl.id}', this.value)"
+              required
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                ${pl.isSubstitute ? 'checked' : ''}
+                onchange="toggleDraftPlayerSub('${pl.id}', this.checked)"
+                class="rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+              />
+              <span>Sustituta (no puntúa)</span>
+            </label>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function updateDraftPlayerName(playerId, val) {
+      const target = modalDraftPlayers.find((p) => p.id === playerId);
+      if (target) target.name = val;
+    }
+
+    function toggleDraftPlayerSub(playerId, checked) {
+      const target = modalDraftPlayers.find((p) => p.id === playerId);
+      if (target) {
+        target.isSubstitute = Boolean(checked);
+        renderModalPlayersInputs();
+      }
+    }
+
+    function addPlayerRowInModal() {
+      const nextNum = modalDraftPlayers.length + 1;
+      modalDraftPlayers.push({
+        id: uid('p'),
+        name: `Jugadora ${nextNum}`,
+        isSubstitute: false
+      });
+      renderModalPlayersInputs();
+      const inputsWrap = document.getElementById('modalPlayersInputs');
+      if (inputsWrap) {
+        const inputs = inputsWrap.querySelectorAll('input[type="text"]');
+        const lastInput = inputs[inputs.length - 1];
+        if (lastInput) {
+          lastInput.focus();
+          lastInput.select();
+        }
+      }
+    }
+
+    function removePlayerRowInModal(playerId) {
+      if (modalDraftPlayers.length <= 2) return;
+      modalDraftPlayers = modalDraftPlayers.filter((p) => p.id !== playerId);
+      renderModalPlayersInputs();
+    }
+
+    function openPlayersModal(groupId) {
+      const group = state.groups[groupId];
+      if (!group) return;
+      editingPlayersGroupId = groupId;
+      modalDraftPlayers = group.players.map((p) => ({
+        id: p.id,
+        name: p.name,
+        isSubstitute: Boolean(p.isSubstitute)
+      }));
+
+      document.getElementById('playersModalTitle').textContent = `Editar · ${group.name}`;
+      document.getElementById('modalGroupNameInput').value = group.name;
+
+      renderModalPlayersInputs();
+
+      const modal = document.getElementById('playersModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePlayersModal() {
+      editingPlayersGroupId = null;
+      modalDraftPlayers = [];
+      const modal = document.getElementById('playersModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function savePlayersModal(event) {
+      event.preventDefault();
+      if (!editingPlayersGroupId) return;
+      const group = state.groups[editingPlayersGroupId];
+      const newGroupName = document.getElementById('modalGroupNameInput').value.trim();
+      if (newGroupName) {
+        group.name = newGroupName;
+      }
+
+      const cleanedPlayers = modalDraftPlayers.map((pl, idx) => ({
+        id: pl.id,
+        name: (pl.name || '').trim() || `Jugadora ${idx + 1}`,
+        isSubstitute: Boolean(pl.isSubstitute)
+      }));
+
+      if (cleanedPlayers.length >= 2) {
+        group.players = cleanedPlayers;
+      }
+
+      saveState();
+      closePlayersModal();
+      render();
+      showFeedback(`Cambios guardados en ${group.name}.`, 'success');
+    }
+
+    // =========================================================================
+    // MODAL PARTIDO
+    // =========================================================================
+    function openMatchModal(groupId, matchId) {
+      const group = state.groups[groupId];
+      if (!group) return;
+      const match = group.matches.find((m) => m.id === matchId);
+      if (!match) return;
+
+      editingMatchContext = {
+        groupId,
+        matchId,
+        mode: match.mode || 'doubles'
+      };
+
+      const matchIndex = group.matches.findIndex((m) => m.id === matchId) + 1;
+      const ptsWin = getPointsPerWinForGroup(groupId);
+      document.getElementById('matchModalTitle').textContent = `Partido ${matchIndex} · ${group.name}`;
+      document.getElementById('matchModalSubtitle').textContent = `Configura parejas, modalidad y resultado por sets (+${ptsWin} ${ptsWin === 1 ? 'punto' : 'puntos'} por victoria)`;
+      document.getElementById('matchModalError').classList.add('hidden');
+
+      const optionsHtml = group.players
+        .map((pl) => `<option value="${pl.id}">${escapeHtml(pl.name)}${pl.isSubstitute ? ' (Sustituta)' : ''}</option>`)
+        .join('');
+
+      const selA1 = document.getElementById('matchTeamA1');
+      const selA2 = document.getElementById('matchTeamA2');
+      const selB1 = document.getElementById('matchTeamB1');
+      const selB2 = document.getElementById('matchTeamB2');
+
+      selA1.innerHTML = optionsHtml;
+      selA2.innerHTML = optionsHtml;
+      selB1.innerHTML = optionsHtml;
+      selB2.innerHTML = optionsHtml;
+
+      selA1.value = match.teamA[0] || group.players[0].id;
+      selA2.value = match.teamA[1] || (group.players[1] ? group.players[1].id : group.players[0].id);
+      selB1.value = match.teamB[0] || (group.players[2] ? group.players[2].id : group.players[0].id);
+      selB2.value = match.teamB[1] || (group.players[3] ? group.players[3].id : group.players[0].id);
+
+      const matchSubs = new Set(Array.isArray(match.substitutes) ? match.substitutes : []);
+      const isPlayerSub = (pid) => {
+        const found = group.players.find((p) => p.id === pid);
+        return Boolean(found && found.isSubstitute) || matchSubs.has(pid);
+      };
+      document.getElementById('matchSubA1').checked = isPlayerSub(selA1.value);
+      document.getElementById('matchSubA2').checked = isPlayerSub(selA2.value);
+      document.getElementById('matchSubB1').checked = isPlayerSub(selB1.value);
+      document.getElementById('matchSubB2').checked = isPlayerSub(selB2.value);
+
+      document.getElementById('matchDateInput').value = match.scheduledDate || '';
+
+      const s1 = match.sets[0] || {};
+      const s2 = match.sets[1] || {};
+      const s3 = match.sets[2] || {};
+
+      document.getElementById('s1A').value = s1.a ?? '';
+      document.getElementById('s1B').value = s1.b ?? '';
+      document.getElementById('s2A').value = s2.a ?? '';
+      document.getElementById('s2B').value = s2.b ?? '';
+      document.getElementById('s3A').value = s3.a ?? '';
+      document.getElementById('s3B').value = s3.b ?? '';
+      document.getElementById('tbA').value = match.tieBreak && match.tieBreak.a !== undefined ? match.tieBreak.a : '';
+      document.getElementById('tbB').value = match.tieBreak && match.tieBreak.b !== undefined ? match.tieBreak.b : '';
+
+      applyMatchModalModeUI();
+
+      const modal = document.getElementById('matchModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function syncSubCheckboxFromPlayer(selectId, checkboxId) {
+      const { groupId } = editingMatchContext;
+      const group = state.groups[groupId];
+      if (!group) return;
+      const pid = document.getElementById(selectId).value;
+      const found = group.players.find((p) => p.id === pid);
+      document.getElementById(checkboxId).checked = Boolean(found && found.isSubstitute);
+    }
+
+    function setMatchModalMode(mode) {
+      editingMatchContext.mode = mode;
+      applyMatchModalModeUI();
+    }
+
+    function applyMatchModalModeUI() {
+      const isDoubles = editingMatchContext.mode === 'doubles';
+      document.getElementById('matchTeamA2Wrap').style.display = isDoubles ? 'block' : 'none';
+      document.getElementById('matchTeamB2Wrap').style.display = isDoubles ? 'block' : 'none';
+
+      const dBtn = document.getElementById('modeDoublesBtn');
+      const sBtn = document.getElementById('modeSinglesBtn');
+
+      if (isDoubles) {
+        dBtn.className = 'px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-slate-900 text-white';
+        sBtn.className = 'px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100';
+      } else {
+        sBtn.className = 'px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-slate-900 text-white';
+        dBtn.className = 'px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100';
+      }
+    }
+
+    function clearMatchScoreInModal() {
+      ['s1A', 's1B', 's2A', 's2B', 's3A', 's3B', 'tbA', 'tbB'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+    }
+
+    function closeMatchModal() {
+      const modal = document.getElementById('matchModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveMatchModal(event) {
+      event.preventDefault();
+      const { groupId, matchId, mode } = editingMatchContext;
+      const group = state.groups[groupId];
+      if (!group) return;
+      const match = group.matches.find((m) => m.id === matchId);
+      if (!match) return;
+
+      const a1 = document.getElementById('matchTeamA1').value;
+      const a2 = document.getElementById('matchTeamA2').value;
+      const b1 = document.getElementById('matchTeamB1').value;
+      const b2 = document.getElementById('matchTeamB2').value;
+
+      const teamA = mode === 'singles' ? [a1] : [a1, a2];
+      const teamB = mode === 'singles' ? [b1] : [b1, b2];
+      const allSelected = [...teamA, ...teamB];
+
+      const errEl = document.getElementById('matchModalError');
+      if (new Set(allSelected).size !== allSelected.length) {
+        errEl.textContent = 'Una misma jugadora no puede aparecer más de una vez en el mismo partido.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const rawPairs = [
+        [document.getElementById('s1A').value, document.getElementById('s1B').value],
+        [document.getElementById('s2A').value, document.getElementById('s2B').value],
+        [document.getElementById('s3A').value, document.getElementById('s3B').value]
+      ];
+
+      const sets = [];
+      for (let i = 0; i < rawPairs.length; i++) {
+        const [va, vb] = rawPairs[i];
+        const hasA = va !== '';
+        const hasB = vb !== '';
+        if (!hasA && !hasB) continue;
+        if (hasA !== hasB) {
+          errEl.textContent = `Completa ambos juegos en el Set ${i + 1} o déjalo vacío.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const na = parseInt(va, 10);
+        const nb = parseInt(vb, 10);
+        if (Number.isNaN(na) || Number.isNaN(nb) || na < 0 || nb < 0 || na === nb) {
+          errEl.textContent = `Introduce un resultado válido (sin empates) en el Set ${i + 1}.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        sets.push({ a: na, b: nb });
+      }
+
+      const rawTbA = document.getElementById('tbA').value;
+      const rawTbB = document.getElementById('tbB').value;
+      const hasTbA = rawTbA !== '';
+      const hasTbB = rawTbB !== '';
+      let tieBreakObj = null;
+      if (hasTbA || hasTbB) {
+        if (hasTbA !== hasTbB) {
+          errEl.textContent = 'Completa ambos marcadores en el Tie-break o déjalo vacío.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const nTbA = parseInt(rawTbA, 10);
+        const nTbB = parseInt(rawTbB, 10);
+        if (Number.isNaN(nTbA) || Number.isNaN(nTbB) || nTbA < 0 || nTbB < 0) {
+          errEl.textContent = 'Introduce un marcador válido en el Tie-break.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        tieBreakObj = { a: nTbA, b: nTbB };
+      }
+
+      const substitutes = [];
+      if (document.getElementById('matchSubA1').checked) substitutes.push(a1);
+      if (mode === 'doubles' && document.getElementById('matchSubA2').checked) substitutes.push(a2);
+      if (document.getElementById('matchSubB1').checked) substitutes.push(b1);
+      if (mode === 'doubles' && document.getElementById('matchSubB2').checked) substitutes.push(b2);
+
+      errEl.classList.add('hidden');
+      match.mode = mode;
+      match.teamA = teamA;
+      match.teamB = teamB;
+      match.substitutes = [...new Set(substitutes)];
+      match.sets = sets;
+      match.tieBreak = tieBreakObj;
+      match.scheduledDate = document.getElementById('matchDateInput').value || '';
+      match.scheduledTime = '';
+      match.scheduledCourt = '';
+
+      saveState();
+      closeMatchModal();
+      render();
+      showFeedback('Partido guardado y clasificación actualizada.', 'success');
+    }
+
+    // =========================================================================
+    // PESTAÑA CLASIFICACIÓN GENERAL (ORO, PLATA Y BRONCE)
+    // =========================================================================
+    function getAllPlayersStats() {
+      const groupKeys = ['oro', 'plata', 'bronce'];
+      const rows = [];
+
+      groupKeys.forEach((gid) => {
+        const group = state.groups[gid];
+        if (!group) return;
+        const standings = computeGroupStandings(group);
+        standings.forEach((st) => {
+          const winRate = st.played > 0 ? Math.round((st.wins / st.played) * 100) : 0;
+          const avgPts = st.played > 0 ? (st.points / st.played).toFixed(2) : '0.00';
+          rows.push({
+            ...st,
+            groupId: gid,
+            groupName: group.name,
+            winRate,
+            avgPts
+          });
+        });
+      });
+
+      rows.sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.setDiff !== a.setDiff) return b.setDiff - a.setDiff;
+        if (b.gameDiff !== a.gameDiff) return b.gameDiff - a.gameDiff;
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        return a.name.localeCompare(b.name, 'es');
+      });
+
+      return rows;
+    }
+
+    function renderGeneralTab() {
+      const allRows = getAllPlayersStats();
+      const totalPlayers = allRows.length;
+      const winner = allRows[0] || null;
+      const lastPlace = totalPlayers > 0 ? allRows[totalPlayers - 1] : null;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">🏆 Clasificación General de Todo el Ranking</h1>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Tabla global calculada con los resultados de los grupos Oro (+3), Plata (+2) y Bronce (+1), destacando quién lidera y quién ocupa la última posición.
+                </p>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100/80 border border-amber-300 shadow-2xs">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-500 border border-amber-400 flex items-center justify-center shadow-xs">
+                  <svg class="w-7 h-7 text-amber-950" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M5 3a1 1 0 0 0-1 1v3a5 5 0 0 0 4 4.9V14H7a1 1 0 0 0-1 1v2h12v-2a1 1 0 0 0-1-1h-1v-2.1A5 5 0 0 0 20 7V4a1 1 0 0 0-1-1H5zm1 2h12v2a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V5zm4 7h4v2h-4v-2zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/>
+                  </svg>
+                </div>
+                <div class="leading-tight">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block">Copa del Ranking</span>
+                  <span class="text-xs font-extrabold text-slate-900 block">${winner ? escapeHtml(winner.name) : 'Por decidir'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 block">
+                    👑 Ganadora del ranking general (#1)
+                  </span>
+                  <div class="text-base font-extrabold text-slate-900 mt-0.5">
+                    ${winner ? escapeHtml(winner.name) : '-'}
+                  </div>
+                  <div class="text-xs text-slate-600 mt-0.5">
+                    ${winner ? `${escapeHtml(winner.groupName)} · ${winner.wins}V / ${winner.played}PJ · Dif. Sets ${winner.setDiff >= 0 ? '+' : ''}${winner.setDiff}` : ''}
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-2xl font-extrabold text-amber-900">${winner ? winner.points : 0}</span>
+                  <span class="block text-[10px] font-bold uppercase text-amber-800">puntos</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 block">
+                    📉 Última posición del ranking general (#${totalPlayers || 1})
+                  </span>
+                  <div class="text-base font-extrabold text-slate-900 mt-0.5">
+                    ${lastPlace ? escapeHtml(lastPlace.name) : '-'}
+                  </div>
+                  <div class="text-xs text-slate-600 mt-0.5">
+                    ${lastPlace ? `${escapeHtml(lastPlace.groupName)} · ${lastPlace.wins}V / ${lastPlace.played}PJ · Dif. Sets ${lastPlace.setDiff >= 0 ? '+' : ''}${lastPlace.setDiff}` : ''}
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-2xl font-extrabold text-rose-700">${lastPlace ? lastPlace.points : 0}</span>
+                  <span class="block text-[10px] font-bold uppercase text-rose-700">puntos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="table-scroll overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                    <th class="sticky-col-1 bg-slate-100 py-2.5 px-2.5 font-extrabold w-12 text-center">Pos.</th>
+                    <th class="sticky-col-2 bg-slate-100 py-2.5 px-2.5 font-extrabold min-w-[155px]">Jugadora</th>
+                    <th class="py-2.5 px-2.5 font-bold">Grupo</th>
+                    <th class="py-2.5 px-2 font-extrabold text-center">Pts</th>
+                    <th class="py-2.5 px-2 font-bold text-center">PJ</th>
+                    <th class="py-2.5 px-2 font-bold text-center">V</th>
+                    <th class="py-2.5 px-2 font-bold text-center">D</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Dif. Sets</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Dif. Juegos</th>
+                    <th class="py-2.5 px-2.5 font-bold text-center">Estado</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${allRows.map((row, idx) => {
+                    const pos = idx + 1;
+                    const isFirst = pos === 1;
+                    const isLast = pos === totalPlayers && totalPlayers > 1;
+                    const rowBg = isFirst ? 'bg-amber-50/70' : isLast ? 'bg-rose-50/60' : 'hover:bg-slate-50/90';
+                    const stickyBg = isFirst ? 'bg-amber-50' : isLast ? 'bg-rose-50' : 'bg-white';
+
+                    let statusBadge = `<span class="text-slate-400 text-[11px]">—</span>`;
+                    if (isFirst) {
+                      statusBadge = `<span class="inline-block px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-extrabold text-[10px] uppercase">👑 Ganadora</span>`;
+                    } else if (isLast) {
+                      statusBadge = `<span class="inline-block px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-extrabold text-[10px] uppercase">Última</span>`;
+                    }
+
+                    return `
+                      <tr class="${rowBg} transition">
+                        <td class="sticky-col-1 ${stickyBg} py-2.5 px-2.5 text-center font-extrabold text-slate-800 border-r border-slate-100">${pos}</td>
+                        <td class="sticky-col-2 ${stickyBg} py-2.5 px-2.5 font-bold text-slate-900 border-r border-slate-100">${escapeHtml(row.name)}${row.isSubstitute ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold uppercase">Sustituta</span>` : ''}</td>
+                        <td class="py-2.5 px-2.5 text-slate-600 font-medium whitespace-nowrap">${escapeHtml(row.groupName)}</td>
+                        <td class="py-2.5 px-2 text-center font-extrabold text-slate-900">${row.points}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-700 font-semibold">${row.played}</td>
+                        <td class="py-2.5 px-2 text-center text-emerald-700 font-bold">${row.wins}</td>
+                        <td class="py-2.5 px-2 text-center text-rose-600 font-semibold">${row.losses}</td>
+                        <td class="py-2.5 px-2 text-center">${formatDiff(row.setDiff)}</td>
+                        <td class="py-2.5 px-2 text-center">${formatDiff(row.gameDiff)}</td>
+                        <td class="py-2.5 px-2.5 text-center whitespace-nowrap">${statusBadge}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PESTAÑA DISPONIBILIDAD
+    // =========================================================================
+    function ensurePlayerAvailability(playerId) {
+      if (!state.availability) state.availability = {};
+      if (!state.availability[playerId]) {
+        state.availability[playerId] = {
+          days: [],
+          slots: [],
+          note: ''
+        };
+      }
+      return state.availability[playerId];
+    }
+
+    function renderAvailabilityTab() {
+      const groupKeys = ['oro', 'plata', 'bronce'];
+      const selectedGroup = state.groups[availabilityGroupFilter] || state.groups.oro;
+      const daysList = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+      const slotsList = ['Mañana', 'Mediodía', 'Tarde', 'Noche'];
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">🗓️ Disponibilidad de Jugadoras y Fecha de Partidos</h1>
+              <p class="text-xs text-slate-500">
+                Marca los días y franjas en los que puede jugar cada jugadora y asigna fecha a los partidos del grupo.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${groupKeys.map((gk) => {
+                const g = state.groups[gk];
+                const active = selectedGroup.id === gk;
+                return `
+                  <button
+                    type="button"
+                    onclick="setAvailabilityGroup('${gk}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }"
+                  >
+                    ${escapeHtml(g.name)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                Disponibilidad de jugadoras · ${escapeHtml(selectedGroup.name)}
+              </h2>
+              <span class="text-xs text-slate-500">Pulsa días y franjas para activar/desactivar</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${selectedGroup.players.map((pl) => {
+                const av = ensurePlayerAvailability(pl.id);
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-sm text-slate-900">${escapeHtml(pl.name)}</span>
+                      <span class="text-[11px] font-semibold text-emerald-700">
+                        ${av.days.length} día(s) · ${av.slots.length} franja(s)
+                      </span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1">
+                      ${daysList.map((day) => {
+                        const on = av.days.includes(day);
+                        return `
+                          <button
+                            type="button"
+                            onclick="togglePlayerAvailDay('${pl.id}', '${day}')"
+                            class="px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                              on ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }"
+                          >
+                            ${day.slice(0, 3)}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap gap-1">
+                      ${slotsList.map((slot) => {
+                        const on = av.slots.includes(slot);
+                        return `
+                          <button
+                            type="button"
+                            onclick="togglePlayerAvailSlot('${pl.id}', '${slot}')"
+                            class="px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                              on ? 'bg-sky-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }"
+                          >
+                            ${slot}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div>
+                      <input
+                        type="text"
+                        value="${escapeAttr(av.note || '')}"
+                        onchange="updatePlayerAvailNote('${pl.id}', this.value)"
+                        placeholder="Nota de disponibilidad (ej. Libre a partir de las 19:00)..."
+                        class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                      />
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+            <div>
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                Establecer fecha de partido · ${escapeHtml(selectedGroup.name)}
+              </h2>
+              <p class="text-xs text-slate-500">
+                Asigna la fecha a cada partido del grupo para coordinar cuándo se juega.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              ${selectedGroup.matches.map((match, idx) => {
+                const labelA = formatTeamLabel(selectedGroup, match, 'A');
+                const labelB = formatTeamLabel(selectedGroup, match, 'B');
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5 mb-0.5">
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-900 text-white">
+                          Partido ${idx + 1}
+                        </span>
+                        ${
+                          match.scheduledDate
+                            ? `<span class="text-[11px] font-bold text-emerald-700">✓ ${escapeHtml(formatShortSchedule(match.scheduledDate))}</span>`
+                            : `<span class="text-[11px] font-semibold text-amber-600">Fecha sin fijar</span>`
+                        }
+                      </div>
+                      <div class="text-xs font-bold text-slate-800 truncate">
+                        ${escapeHtml(labelA)} <span class="text-slate-400 font-normal mx-1">vs</span> ${escapeHtml(labelB)}
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <input
+                        type="date"
+                        value="${escapeAttr(match.scheduledDate || '')}"
+                        onchange="updateMatchSchedule('${selectedGroup.id}', '${match.id}', 'scheduledDate', this.value)"
+                        class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold"
+                        title="Fecha del partido"
+                      />
+                      ${
+                        match.scheduledDate
+                          ? `<button
+                              type="button"
+                              onclick="clearMatchSchedule('${selectedGroup.id}', '${match.id}')"
+                              class="px-2 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              title="Borrar fecha"
+                            >
+                              ✕
+                            </button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAvailabilityGroup(groupId) {
+      availabilityGroupFilter = groupId;
+      render();
+    }
+
+    function togglePlayerAvailDay(playerId, day) {
+      const av = ensurePlayerAvailability(playerId);
+      if (av.days.includes(day)) {
+        av.days = av.days.filter((d) => d !== day);
+      } else {
+        av.days.push(day);
+      }
+      saveState();
+      render();
+    }
+
+    function togglePlayerAvailSlot(playerId, slot) {
+      const av = ensurePlayerAvailability(playerId);
+      if (av.slots.includes(slot)) {
+        av.slots = av.slots.filter((s) => s !== slot);
+      } else {
+        av.slots.push(slot);
+      }
+      saveState();
+      render();
+    }
+
+    function updatePlayerAvailNote(playerId, note) {
+      const av = ensurePlayerAvailability(playerId);
+      av.note = note;
+      saveState();
+    }
+
+    function updateMatchSchedule(groupId, matchId, field, value) {
+      const group = state.groups[groupId];
+      if (!group) return;
+      const match = group.matches.find((m) => m.id === matchId);
+      if (!match) return;
+      match[field] = value;
+      saveState();
+      render();
+    }
+
+    function clearMatchSchedule(groupId, matchId) {
+      const group = state.groups[groupId];
+      if (!group) return;
+      const match = group.matches.find((m) => m.id === matchId);
+      if (!match) return;
+      match.scheduledDate = '';
+      match.scheduledTime = '';
+      match.scheduledCourt = '';
+      saveState();
+      render();
+    }
+
+    function formatShortSchedule(dateStr) {
+      return formatEventDate(dateStr);
+    }
+
+    // =========================================================================
+    // PESTAÑA ESTADÍSTICAS
+    // =========================================================================
+    function renderStatsTab() {
+      const allRows = getAllPlayersStats();
+      const filtered = allRows.filter((r) => {
+        const matchesGroup = statsGroupFilter === 'all' || r.groupId === statsGroupFilter;
+        const matchesQuery = !statsSearchQuery.trim() || r.name.toLowerCase().includes(statsSearchQuery.trim().toLowerCase());
+        return matchesGroup && matchesQuery;
+      });
+
+      const groupOptions = [
+        { id: 'all', label: 'Todos los grupos' },
+        { id: 'oro', label: state.groups.oro.name },
+        { id: 'plata', label: state.groups.plata.name },
+        { id: 'bronce', label: state.groups.bronce.name }
+      ];
+
+      const topLeader = filtered[0] || allRows[0];
+      const bestWinRateRow = [...filtered].filter((r) => r.played > 0).sort((a, b) => b.winRate - a.winRate || b.points - a.points)[0];
+      const bestGameDiffRow = [...filtered].sort((a, b) => b.gameDiff - a.gameDiff || b.setDiff - a.setDiff)[0];
+
+      const totalMatchesPlayed = filtered.reduce((acc, r) => acc + r.played, 0);
+      const totalWins = filtered.reduce((acc, r) => acc + r.wins, 0);
+      const totalPoints = filtered.reduce((acc, r) => acc + r.points, 0);
+      const avgWinRate = filtered.length > 0
+        ? Math.round(filtered.reduce((acc, r) => acc + r.winRate, 0) / filtered.length)
+        : 0;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">📊 Estadísticas por Jugadora</h1>
+                <p class="text-xs text-slate-500">
+                  Rendimiento detallado por jugadora en los grupos Oro, Plata y Bronce.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input
+                  type="text"
+                  value="${escapeAttr(statsSearchQuery)}"
+                  oninput="setStatsSearch(this.value)"
+                  placeholder="Buscar jugadora..."
+                  class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+                <select
+                  onchange="setStatsGroupFilter(this.value)"
+                  class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700"
+                >
+                  ${groupOptions.map((opt) => `<option value="${opt.id}" ${statsGroupFilter === opt.id ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Líder en puntos</span>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${topLeader ? escapeHtml(topLeader.name) : '-'}</div>
+                <div class="text-xs text-slate-600">${topLeader ? `${topLeader.points} pts · ${escapeHtml(topLeader.groupName)}` : ''}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Mayor % victorias</span>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${bestWinRateRow ? escapeHtml(bestWinRateRow.name) : '-'}</div>
+                <div class="text-xs text-slate-600">${bestWinRateRow ? `${bestWinRateRow.winRate}% (${bestWinRateRow.wins}V / ${bestWinRateRow.played}PJ)` : 'Sin partidos aún'}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-800">Mejor diferencia de juegos</span>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${bestGameDiffRow ? escapeHtml(bestGameDiffRow.name) : '-'}</div>
+                <div class="text-xs text-slate-600">${bestGameDiffRow ? `${bestGameDiffRow.gameDiff > 0 ? '+' : ''}${bestGameDiffRow.gameDiff} juegos · ${bestGameDiffRow.setDiff > 0 ? '+' : ''}${bestGameDiffRow.setDiff} sets` : '-'}</div>
+              </div>
+            </div>
+
+            <div class="mt-4 p-4 rounded-2xl bg-slate-900 text-white border border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+                    Recuadro Estadístico
+                  </span>
+                  <span class="text-xs text-slate-300 font-semibold">${filtered.length} jugadora(s) en vista</span>
+                </div>
+                <span class="text-xs font-bold text-emerald-300">% Medio victorias: ${avgWinRate}%</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/70">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Puntos acumulados</div>
+                  <div class="text-lg font-extrabold text-white mt-0.5">${totalPoints}</div>
+                </div>
+                <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/70">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Partidos (particip.)</div>
+                  <div class="text-lg font-extrabold text-white mt-0.5">${totalMatchesPlayed}</div>
+                </div>
+                <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/70">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Victorias totales</div>
+                  <div class="text-lg font-extrabold text-emerald-400 mt-0.5">${totalWins}</div>
+                </div>
+                <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/70">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">% Victorias medio</div>
+                  <div class="text-lg font-extrabold text-amber-300 mt-0.5">${avgWinRate}%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="table-scroll overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                    <th class="sticky-col-1 bg-slate-100 py-2.5 px-2.5 font-extrabold w-11 text-center">#</th>
+                    <th class="sticky-col-2 bg-slate-100 py-2.5 px-2.5 font-extrabold min-w-[145px]">Jugadora</th>
+                    <th class="py-2.5 px-2.5 font-bold">Grupo</th>
+                    <th class="py-2.5 px-2 font-extrabold text-center">Pts</th>
+                    <th class="py-2.5 px-2 font-bold text-center">PJ</th>
+                    <th class="py-2.5 px-2 font-bold text-center">V</th>
+                    <th class="py-2.5 px-2 font-bold text-center">D</th>
+                    <th class="py-2.5 px-2 font-bold text-center">% Vic.</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Sets (G-P)</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Dif. Sets</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Juegos (G-P)</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Dif. Juegos</th>
+                    <th class="py-2.5 px-2 font-bold text-center">Pts/PJ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${
+                    filtered.length === 0
+                      ? `<tr><td colspan="13" class="py-8 text-center text-slate-500">No se encontraron jugadoras con ese filtro.</td></tr>`
+                      : filtered.map((row, idx) => `
+                        <tr class="hover:bg-slate-50/90 transition">
+                          <td class="sticky-col-1 bg-white py-2.5 px-2.5 text-center font-bold text-slate-600 border-r border-slate-100">${idx + 1}</td>
+                          <td class="sticky-col-2 bg-white py-2.5 px-2.5 font-bold text-slate-900 border-r border-slate-100">${escapeHtml(row.name)}${row.isSubstitute ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold uppercase">Sustituta</span>` : ''}</td>
+                          <td class="py-2.5 px-2.5 text-slate-600 font-medium whitespace-nowrap">${escapeHtml(row.groupName)}</td>
+                          <td class="py-2.5 px-2 text-center font-extrabold text-slate-900 bg-emerald-50/40">${row.points}</td>
+                          <td class="py-2.5 px-2 text-center text-slate-700 font-semibold">${row.played}</td>
+                          <td class="py-2.5 px-2 text-center text-emerald-700 font-bold">${row.wins}</td>
+                          <td class="py-2.5 px-2 text-center text-rose-600 font-semibold">${row.losses}</td>
+                          <td class="py-2.5 px-2 text-center font-bold text-slate-800">${row.winRate}%</td>
+                          <td class="py-2.5 px-2 text-center text-slate-600 whitespace-nowrap">${row.setsWon}-${row.setsLost}</td>
+                          <td class="py-2.5 px-2 text-center">${formatDiff(row.setDiff)}</td>
+                          <td class="py-2.5 px-2 text-center text-slate-600 whitespace-nowrap">${row.gamesWon}-${row.gamesLost}</td>
+                          <td class="py-2.5 px-2 text-center">${formatDiff(row.gameDiff)}</td>
+                          <td class="py-2.5 px-2 text-center font-semibold text-slate-700">${row.avgPts}</td>
+                        </tr>
+                      `).join('')
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setStatsGroupFilter(val) {
+      statsGroupFilter = val;
+      render();
+    }
+
+    function setStatsSearch(val) {
+      statsSearchQuery = val;
+      render();
+    }
+
+    // =========================================================================
+    // PESTAÑA EVENTOS
+    // =========================================================================
+    function renderEventsTab() {
+      const winnerEvent = state.events.find((e) => e.isWinner);
+      const lastDrawnEvent = state.events.find((e) => e.id === state.lastDrawnEventId);
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
+              <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">🎉 Fiesta, Eventos y Cenas del Ranking 🪩</h1>
+                <p class="text-xs text-slate-500">
+                  Propón fechas para cenas y celebraciones, anota votos y sortea la fecha ganadora.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <select
+                  id="drawModeSelect"
+                  onchange="changeDrawMode(this.value)"
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700"
+                >
+                  <option value="weighted" ${state.drawMode === 'weighted' ? 'selected' : ''}>Sorteo según votos</option>
+                  <option value="equal" ${state.drawMode === 'equal' ? 'selected' : ''}>Sorteo equitativo (misma suerte)</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="drawDinnerDate()"
+                  class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+                >
+                  🎲 Sortear fecha para la cena
+                </button>
+              </div>
+            </div>
+
+            ${
+              winnerEvent || lastDrawnEvent
+                ? `<div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 animate-pop">
+                    <div>
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 block">
+                        ${winnerEvent ? '⭐ Fecha fijada para la cena' : '🎲 Última fecha sorteada'}
+                      </span>
+                      <div class="text-sm font-extrabold text-slate-900 mt-0.5">
+                        ${escapeHtml((winnerEvent || lastDrawnEvent).title)} — ${formatEventDate((winnerEvent || lastDrawnEvent).date)}
+                        ${(winnerEvent || lastDrawnEvent).time ? ` a las ${escapeHtml((winnerEvent || lastDrawnEvent).time)}` : ''}
+                      </div>
+                      ${
+                        (winnerEvent || lastDrawnEvent).place
+                          ? `<div class="text-xs text-slate-600">📍 ${escapeHtml((winnerEvent || lastDrawnEvent).place)}</div>`
+                          : ''
+                      }
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            <div class="mt-4 p-3.5 rounded-xl bg-fuchsia-50 border border-fuchsia-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🥳</span>
+                <div>
+                  <div class="text-xs font-extrabold text-fuchsia-950">Modo Fiesta & Celebración</div>
+                  <div class="text-[11px] text-fuchsia-800">Cenas de equipo, brindis post-partido y entrega simbólica de trofeos.</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-fuchsia-200/80 text-fuchsia-950 text-[10px] font-extrabold uppercase tracking-wider">
+                🥂 Plan de fiesta
+              </span>
+            </div>
+
+            <form onsubmit="addDinnerEvent(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+              <div class="lg:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre / motivo de la cena</label>
+                <input
+                  id="eventTitleInput"
+                  type="text"
+                  required
+                  placeholder="Ej. Cena fin de fase"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha</label>
+                <input
+                  id="eventDateInput"
+                  type="date"
+                  required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Hora</label>
+                <input
+                  id="eventTimeInput"
+                  type="time"
+                  value="21:30"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold"
+                />
+              </div>
+              <div>
+                <button type="submit" class="w-full px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+                  + Proponer fecha
+                </button>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Lugar o restaurante (opcional)</label>
+                <input
+                  id="eventPlaceInput"
+                  type="text"
+                  placeholder="Ej. Restaurante La Cancha"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nota (opcional)</label>
+                <input
+                  id="eventNoteInput"
+                  type="text"
+                  placeholder="Ej. Confirmar antes del miércoles"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                />
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+              Fechas propuestas (${state.events.length})
+            </h2>
+            ${
+              state.events.length === 0
+                ? `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+                    Aún no hay fechas propuestas. Añade la primera fecha arriba.
+                   </div>`
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${state.events.map((ev) => {
+                      const isDrawnHighlight = ev.id === state.lastDrawnEventId;
+                      return `
+                        <div class="bg-white rounded-2xl border ${
+                          ev.isWinner
+                            ? 'border-amber-400 ring-2 ring-amber-200/70'
+                            : isDrawnHighlight
+                            ? 'border-emerald-400 ring-2 ring-emerald-200/70'
+                            : 'border-slate-200'
+                        } p-4 shadow-2xs flex flex-col justify-between gap-3">
+                          <div>
+                            <div class="flex items-start justify-between gap-2">
+                              <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                  <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-bold">
+                                    📅 ${formatEventDate(ev.date)}${ev.time ? ` · ${escapeHtml(ev.time)}` : ''}
+                                  </span>
+                                  ${
+                                    ev.isWinner
+                                      ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">⭐ Elegida</span>`
+                                      : ''
+                                  }
+                                  ${
+                                    isDrawnHighlight && !ev.isWinner
+                                      ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">🎲 Sorteada</span>`
+                                      : ''
+                                  }
+                                </div>
+                                <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(ev.title)}</h3>
+                                ${ev.place ? `<p class="text-xs text-slate-600 mt-0.5">📍 ${escapeHtml(ev.place)}</p>` : ''}
+                                ${ev.note ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(ev.note)}</p>` : ''}
+                              </div>
+                              <button
+                                type="button"
+                                onclick="deleteDinnerEvent('${ev.id}')"
+                                title="Eliminar propuesta"
+                                class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg font-bold cursor-pointer"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onclick="changeEventVotes('${ev.id}', -1)"
+                                class="w-7 h-7 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-extrabold cursor-pointer"
+                              >
+                                -
+                              </button>
+                              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-extrabold text-slate-800">
+                                👍 ${ev.votes} ${ev.votes === 1 ? 'voto' : 'votos'}
+                              </span>
+                              <button
+                                type="button"
+                                onclick="changeEventVotes('${ev.id}', 1)"
+                                class="w-7 h-7 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-extrabold cursor-pointer"
+                              >
+                                +
+                              </button>
+                            </div>
+
+                            <button
+                              type="button"
+                              onclick="toggleWinnerEvent('${ev.id}')"
+                              class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                                ev.isWinner
+                                  ? 'bg-amber-100 text-amber-900 hover:bg-amber-200'
+                                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                              }"
+                            >
+                              ${ev.isWinner ? 'Quitar fijada' : 'Fijar fecha'}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                   </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function formatEventDate(dateStr) {
+      if (!dateStr) return 'Fecha por definir';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (Number.isNaN(dt.getTime())) return dateStr;
+      return dt.toLocaleDateString('es-ES', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function addDinnerEvent(event) {
+      event.preventDefault();
+      const title = document.getElementById('eventTitleInput').value.trim();
+      const date = document.getElementById('eventDateInput').value;
+      const time = document.getElementById('eventTimeInput').value;
+      const place = document.getElementById('eventPlaceInput').value.trim();
+      const note = document.getElementById('eventNoteInput').value.trim();
+      if (!title || !date) return;
+
+      state.events.push({
+        id: uid('ev'),
+        title,
+        date,
+        time,
+        place,
+        note,
+        votes: 1,
+        isWinner: false
+      });
+
+      saveState();
+      render();
+      showFeedback('Propuesta de evento añadida.', 'success');
+    }
+
+    function changeEventVotes(eventId, delta) {
+      const ev = state.events.find((e) => e.id === eventId);
+      if (!ev) return;
+      ev.votes = Math.max(0, (ev.votes || 0) + delta);
+      saveState();
+      render();
+    }
+
+    function toggleWinnerEvent(eventId) {
+      state.events.forEach((e) => {
+        if (e.id === eventId) {
+          e.isWinner = !e.isWinner;
+        } else {
+          e.isWinner = false;
+        }
+      });
+      saveState();
+      render();
+    }
+
+    function deleteDinnerEvent(eventId) {
+      state.events = state.events.filter((e) => e.id !== eventId);
+      if (state.lastDrawnEventId === eventId) {
+        state.lastDrawnEventId = null;
+      }
+      saveState();
+      render();
+    }
+
+    function changeDrawMode(mode) {
+      state.drawMode = mode;
+      saveState();
+    }
+
+    function drawDinnerDate() {
+      if (!state.events || state.events.length === 0) {
+        showFeedback('Añade primero al menos una fecha propuesta para la cena.', 'warning');
+        return;
+      }
+
+      let chosen = null;
+      if (state.drawMode === 'weighted') {
+        const weightedPool = [];
+        state.events.forEach((ev) => {
+          const weight = Math.max(1, Number(ev.votes) || 1);
+          for (let i = 0; i < weight; i++) {
+            weightedPool.push(ev);
+          }
+        });
+        chosen = weightedPool[Math.floor(Math.random() * weightedPool.length)];
+      } else {
+        chosen = state.events[Math.floor(Math.random() * state.events.length)];
+      }
+
+      if (chosen) {
+        state.lastDrawnEventId = chosen.id;
+        saveState();
+        render();
+        showFeedback(`Fecha sorteada: ${chosen.title} (${formatEventDate(chosen.date)}).`, 'success');
+      }
+    }
+
+    // =========================================================================
+    // PESTAÑA GALERÍA (FOTOS)
+    // =========================================================================
+    function renderPhotosTab() {
+      const filters = [
+        { id: 'all', label: 'Todas' },
+        { id: 'oro', label: '🥇 Oro' },
+        { id: 'plata', label: '🥈 Plata' },
+        { id: 'bronce', label: '🥉 Bronce' }
+      ];
+
+      const filteredPhotos =
+        state.photoFilter === 'all'
+          ? state.photos
+          : state.photos.filter((ph) => ph.groupTag === state.photoFilter);
+
+      return `
+        <div class="photo-negative-shell space-y-6">
+          <div class="bg-slate-200/90 rounded-2xl border border-slate-300 shadow-xs p-5">
+            <div class="max-w-2xl">
+              <form id="urlPhotoForm" onsubmit="handleUrlPhotoSubmit(event)" class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Añadir foto mediante enlace (URL)</div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Enlace directo a la imagen (https://...)</label>
+                  <input
+                    id="photoUrlInput"
+                    type="url"
+                    required
+                    placeholder="https://ejemplo.com/foto-padel.jpg"
+                    class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Título o pie de foto</label>
+                    <input
+                      id="photoUrlTitle"
+                      type="text"
+                      placeholder="Ej. Foto torneo"
+                      class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Etiqueta de grupo</label>
+                    <select id="photoUrlGroup" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+                      <option value="oro">🥇 Grupo Oro</option>
+                      <option value="plata">🥈 Grupo Plata</option>
+                      <option value="bronce">🥉 Grupo Bronce</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Nota opcional</label>
+                  <input
+                    id="photoUrlNote"
+                    type="text"
+                    placeholder="Comentario..."
+                    class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  />
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                  Guardar enlace
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${filters.map((f) => {
+                  const active = state.photoFilter === f.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setPhotoFilter('${f.id}')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                        active ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                      }"
+                    >
+                      ${f.label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <span class="text-xs font-semibold text-slate-500">${filteredPhotos.length} foto(s)</span>
+            </div>
+
+            ${
+              filteredPhotos.length === 0
+                ? `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+                    Todavía no hay fotos en esta vista. Pega un enlace (URL) de imagen arriba para añadirla.
+                   </div>`
+                : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${filteredPhotos.map((ph) => `
+                      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col">
+                        <div class="aspect-video bg-slate-100 overflow-hidden cursor-pointer" onclick="openPhotoLightbox('${ph.id}')">
+                          <img src="${escapeAttr(ph.src)}" alt="${escapeAttr(ph.title)}" class="photo-negative-img w-full h-full object-cover hover:scale-103 transition duration-200" />
+                        </div>
+                        <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                          <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold uppercase">
+                                ${escapeHtml(getGroupFilterLabel(ph.groupTag))}
+                              </span>
+                              <span class="text-[10px] text-slate-400">${escapeHtml(ph.dateLabel || '')}</span>
+                            </div>
+                            <h3 class="font-bold text-sm text-slate-900">${escapeHtml(ph.title || 'Foto del ranking')}</h3>
+                            ${ph.note ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(ph.note)}</p>` : ''}
+                          </div>
+                          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                            <button
+                              type="button"
+                              onclick="openPhotoLightbox('${ph.id}')"
+                              class="text-xs font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                            >
+                              🔍 Ver grande
+                            </button>
+                            <button
+                              type="button"
+                              onclick="deletePhoto('${ph.id}')"
+                              class="text-xs font-bold text-rose-600 hover:text-rose-700 cursor-pointer"
+                            >
+                              Eliminar
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    `).join('')}
+                   </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function getGroupFilterLabel(tag) {
+      const map = {
+        oro: '🥇 Grupo Oro',
+        plata: '🥈 Grupo Plata',
+        bronce: '🥉 Grupo Bronce'
+      };
+      return map[tag] || 'Ranking';
+    }
+
+    function setPhotoFilter(tag) {
+      state.photoFilter = tag;
+      saveState();
+      render();
+    }
+
+    function handleUrlPhotoSubmit(event) {
+      event.preventDefault();
+      const url = document.getElementById('photoUrlInput').value.trim();
+      if (!url) return;
+
+      const title = document.getElementById('photoUrlTitle').value.trim() || 'Foto del ranking';
+      const groupTag = document.getElementById('photoUrlGroup').value;
+      const note = document.getElementById('photoUrlNote').value.trim();
+      const todayStr = new Date().toLocaleDateString('es-ES');
+
+      state.photos.unshift({
+        id: uid('ph'),
+        sourceType: 'url',
+        src: url,
+        title,
+        groupTag,
+        note,
+        dateLabel: todayStr
+      });
+
+      saveState();
+      render();
+      showFeedback('Foto añadida a la galería.', 'success');
+    }
+
+    function deletePhoto(photoId) {
+      state.photos = state.photos.filter((p) => p.id !== photoId);
+      saveState();
+      render();
+    }
+
+    function openPhotoLightbox(photoId) {
+      const ph = state.photos.find((p) => p.id === photoId);
+      if (!ph) return;
+      document.getElementById('lightboxTitle').textContent = ph.title || 'Foto';
+      document.getElementById('lightboxMeta').textContent = `${getGroupFilterLabel(ph.groupTag)}${ph.dateLabel ? ' · ' + ph.dateLabel : ''}`;
+      document.getElementById('lightboxImg').src = ph.src;
+      const noteWrap = document.getElementById('lightboxNoteWrap');
+      if (ph.note) {
+        noteWrap.textContent = ph.note;
+        noteWrap.classList.remove('hidden');
+      } else {
+        noteWrap.classList.add('hidden');
+      }
+
+      const lb = document.getElementById('photoLightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closePhotoLightbox() {
+      const lb = document.getElementById('photoLightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // PESTAÑA NORMAS DEL RANKING
+    // =========================================================================
+    function renderRulesTab() {
+      const files = Array.isArray(state.rulesFiles) ? state.rulesFiles : [];
+      const currentRule = files[0] || null;
+
+      let currentRuleHtml = '';
+      if (!currentRule) {
+        currentRuleHtml = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+            Todavía no has subido el fichero de normas de la temporada en vigor (<strong>${ACTIVE_SEASON}</strong>). Selecciónalo arriba para guardarlo.
+          </div>
+        `;
+      } else {
+        const rf = currentRule;
+        const isPdf = (rf.mimeType || '').includes('pdf') || (rf.fileName || '').toLowerCase().endsWith('.pdf');
+        const isImage = (rf.mimeType || '').startsWith('image/');
+        const isText = (rf.mimeType || '').startsWith('text/') || /\.(txt|md|csv)$/i.test(rf.fileName || '');
+
+        let previewHtml = '';
+        if (isPdf && rf.dataUrl) {
+          previewHtml = `<iframe src="${escapeAttr(rf.dataUrl)}" class="w-full h-72 rounded-xl border border-slate-200 bg-white"></iframe>`;
+        } else if (isImage && rf.dataUrl) {
+          previewHtml = `<div class="rounded-xl border border-slate-200 bg-slate-100 p-2 flex justify-center"><img src="${escapeAttr(rf.dataUrl)}" alt="${escapeAttr(rf.fileName)}" class="max-h-72 object-contain rounded-lg" /></div>`;
+        } else if (isText && rf.textContent) {
+          previewHtml = `<pre class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 whitespace-pre-wrap max-h-72 overflow-y-auto font-sans">${escapeHtml(rf.textContent)}</pre>`;
+        }
+
+        currentRuleHtml = `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-950 text-cyan-200 text-[10px] font-extrabold uppercase">
+                      Temporada en vigor · ${escapeHtml(rf.season || ACTIVE_SEASON)}
+                    </span>
+                    <span class="text-[11px] text-slate-400">Subido el ${escapeHtml(rf.uploadedAt || '')}</span>
+                  </div>
+                  <h3 class="font-extrabold text-base text-slate-900 break-all">📄 ${escapeHtml(rf.fileName)}</h3>
+                  ${rf.note ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(rf.note)}</p>` : ''}
+                </div>
+                <button
+                  type="button"
+                  onclick="deleteRuleFile('${rf.id}')"
+                  title="Eliminar fichero"
+                  class="editor-only text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-bold cursor-pointer shrink-0"
+                >
+                  ✕ Eliminar
+                </button>
+              </div>
+              ${previewHtml}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">${formatFileSize(rf.size)}</span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openRuleFile('${rf.id}')"
+                  class="px-3.5 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  👁️ Abrir
+                </button>
+                <button
+                  type="button"
+                  onclick="downloadRuleFile('${rf.id}')"
+                  class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  ⬇️ Descargar
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">⚖️ Normas del Ranking</h1>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Sube el fichero oficial de normas de la temporada en vigor (<strong>${ACTIVE_SEASON}</strong>).
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 text-xs font-extrabold self-start sm:self-auto">
+                Temporada ${ACTIVE_SEASON}
+              </span>
+            </div>
+
+            <form onsubmit="handleRulesFileUpload(event)" class="editor-only p-4 rounded-xl border border-slate-200 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Fichero de normas (PDF, Word, texto, imagen...)</label>
+                <input
+                  id="rulesFileInput"
+                  type="file"
+                  required
+                  class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-900 file:text-white hover:file:bg-blue-800 cursor-pointer"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Temporada en vigor</label>
+                <input
+                  id="rulesSeasonInput"
+                  type="text"
+                  value="${ACTIVE_SEASON}"
+                  readonly
+                  class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-100 text-slate-700 text-xs font-extrabold cursor-not-allowed"
+                />
+              </div>
+              <div>
+                <button type="submit" class="w-full px-4 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                  ${currentRule ? '🔄 Sustituir normas' : '⬆️ Subir normas'}
+                </button>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nota o descripción (opcional)</label>
+                <input
+                  id="rulesNoteInput"
+                  type="text"
+                  placeholder="Ej. Normativa oficial temporada ${ACTIVE_SEASON}..."
+                  class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                />
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+              Normativa vigente · Temporada ${ACTIVE_SEASON}
+            </h2>
+            ${currentRuleHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function formatFileSize(bytes) {
+      const n = Number(bytes) || 0;
+      if (n <= 0) return '';
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsTextSafe(file) {
+      return new Promise((resolve) => {
+        const isText = (file.type || '').startsWith('text/') || /\.(txt|md|csv)$/i.test(file.name || '');
+        if (!isText || file.size > 250000) {
+          resolve('');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(String(e.target.result || ''));
+        reader.onerror = () => resolve('');
+        reader.readAsText(file);
+      });
+    }
+
+    async function handleRulesFileUpload(event) {
+      event.preventDefault();
+      const input = document.getElementById('rulesFileInput');
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+
+      if (file.size > 4 * 1024 * 1024) {
+        showFeedback('El fichero supera los 4 MB recomendados para guardarse en el navegador.', 'warning');
+        return;
+      }
+
+      const note = (document.getElementById('rulesNoteInput').value || '').trim();
+      const dataUrl = await readFileAsDataUrl(file);
+      const textContent = await readFileAsTextSafe(file);
+      const previousRules = Array.isArray(state.rulesFiles) ? [...state.rulesFiles] : [];
+
+      const ruleObj = {
+        id: uid('rule'),
+        fileName: file.name,
+        mimeType: file.type || 'application/octet-stream',
+        size: file.size,
+        season: ACTIVE_SEASON,
+        note,
+        dataUrl,
+        textContent,
+        uploadedAt: new Date().toLocaleDateString('es-ES')
+      };
+
+      state.rulesFiles = [ruleObj];
+      try {
+        saveState();
+      } catch (err) {
+        state.rulesFiles = previousRules;
+        showFeedback('No hay espacio suficiente en el navegador para guardar este fichero.', 'error');
+        return;
+      }
+
+      input.value = '';
+      render();
+      showFeedback('Normas de la temporada guardadas.', 'success');
+    }
+
+    function dataUrlToBlob(dataUrl, fallbackMime = 'application/octet-stream') {
+      if (!dataUrl || typeof dataUrl !== 'string') return null;
+      const parts = dataUrl.split(',');
+      if (parts.length < 2) return null;
+      const header = parts[0];
+      const base64 = parts[1];
+      const mimeMatch = header.match(/data:([^;]+);base64/i);
+      const mime = (mimeMatch && mimeMatch[1]) || fallbackMime;
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: mime });
+    }
+
+    function openRuleFile(ruleId) {
+      const rf = (state.rulesFiles || []).find((r) => r.id === ruleId);
+      if (!rf || !rf.dataUrl) {
+        showFeedback('No se encontró el contenido del fichero de normas.', 'error');
+        return;
+      }
+      const blob = dataUrlToBlob(rf.dataUrl, rf.mimeType || 'application/octet-stream');
+      if (!blob) {
+        window.open(rf.dataUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const blobUrl = URL.createObjectURL(blob);
+      const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        triggerDirectDownload(blobUrl, rf.fileName || 'normas-ranking');
+      }
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    }
+
+    function triggerDirectDownload(href, fileName) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = fileName || 'normas-ranking';
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+      setTimeout(() => {
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 1000);
+    }
+
+    function downloadRuleFile(ruleId) {
+      const rf = (state.rulesFiles || []).find((r) => r.id === ruleId);
+      if (!rf) {
+        showFeedback('No se encontró el fichero de normas.', 'error');
+        return;
+      }
+      const safeName = rf.fileName || 'normas-ranking';
+
+      if (rf.dataUrl) {
+        try {
+          const blob = dataUrlToBlob(rf.dataUrl, rf.mimeType || 'application/octet-stream');
+          if (blob) {
+            if (typeof window.navigator !== 'undefined' && typeof window.navigator.msSaveOrOpenBlob === 'function') {
+              window.navigator.msSaveOrOpenBlob(blob, safeName);
+              return;
+            }
+            const blobUrl = URL.createObjectURL(blob);
+            triggerDirectDownload(blobUrl, safeName);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            return;
+          }
+        } catch (err) {
+          console.warn('Error al descargar Blob:', err);
+        }
+
+        try {
+          triggerDirectDownload(rf.dataUrl, safeName);
+          return;
+        } catch (err2) {
+          console.warn('Error al descargar dataUrl:', err2);
+        }
+      }
+
+      if (typeof rf.textContent === 'string' && rf.textContent.length > 0) {
+        const txtBlob = new Blob([rf.textContent], { type: rf.mimeType || 'text/plain;charset=utf-8' });
+        const txtUrl = URL.createObjectURL(txtBlob);
+        triggerDirectDownload(txtUrl, safeName);
+        setTimeout(() => URL.revokeObjectURL(txtUrl), 60000);
+        return;
+      }
+
+      showFeedback('No se pudo descargar el fichero de normas.', 'error');
+    }
+
+    function deleteRuleFile(ruleId) {
+      state.rulesFiles = (state.rulesFiles || []).filter((r) => r.id !== ruleId);
+      saveState();
+      render();
+      showFeedback('Fichero de normas eliminado.', 'info');
+    }
+
+    // =========================================================================
+    // REINICIAR FASE Y EXPORTAR / IMPORTAR JSON
+    // =========================================================================
+    function resetSeasonScores() {
+      ['oro', 'plata', 'bronce'].forEach((gid) => {
+        const g = state.groups[gid];
+        if (!g) return;
+        g.matches = g.matches.map((m, idx) => ({
+          ...m,
+          number: idx + 1,
+          sets: [],
+          tieBreak: null
+        }));
+      });
+
+      saveState();
+      render();
+      showFeedback('Marcadores de Oro, Plata y Bronce reiniciados para una nueva fase.', 'success');
+    }
+
+    function exportData() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ranking-padel-femenino-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showFeedback('Copia de seguridad JSON exportada.', 'success');
+    }
+
+    function importData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !parsed.groups) {
+            showFeedback('El archivo seleccionado no tiene un formato válido.', 'error');
+            return;
+          }
+          state = normalizeState(parsed);
+          saveState();
+          render();
+          showFeedback('Datos importados correctamente.', 'success');
+        } catch (err) {
+          showFeedback('No se pudo leer el archivo JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Cerrar modales con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePlayersModal();
+        closeQuickAddPlayerModal();
+        closeMatchModal();
+        closePhotoLightbox();
+      }
+    });
+
+    // Desplazamiento horizontal en escritorio
+    (function setupDesktopNavScroll() {
+      const nav = document.getElementById('topNavScroll');
+      if (!nav) return;
+
+      nav.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          nav.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      let isDown = false;
+      let startX = 0;
+      let scrollStart = 0;
+      let hasDragged = false;
+
+      nav.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDown = true;
+        hasDragged = false;
+        startX = e.pageX - nav.offsetLeft;
+        scrollStart = nav.scrollLeft;
+        nav.classList.remove('scroll-smooth', 'cursor-grab');
+        nav.classList.add('cursor-grabbing');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const x = e.pageX - nav.offsetLeft;
+        const walk = x - startX;
+        if (Math.abs(walk) > 5) {
+          hasDragged = true;
+        }
+        if (hasDragged) {
+          e.preventDefault();
+          nav.scrollLeft = scrollStart - walk;
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false;
+        nav.classList.add('scroll-smooth', 'cursor-grab');
+        nav.classList.remove('cursor-grabbing');
+        if (hasDragged) {
+          setTimeout(() => { hasDragged = false; }, 0);
+        }
+      });
+
+      nav.addEventListener('click', (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasDragged = false;
+        }
+      }, true);
+    })();
+
+    // Inicialización de la aplicación web
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
